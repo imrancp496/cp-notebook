@@ -1,0 +1,13 @@
+{
+    // Code files are laid out by hand to fit the notebook's columns.
+    "[cpp]": {
+        "editor.formatOnSave": false,
+        "editor.formatOnType": false,
+        "editor.formatOnPaste": false
+    },
+    "[c]": {
+        "editor.formatOnSave": false,
+        "editor.formatOnType": false,
+        "editor.formatOnPaste": false
+    }
+}

@@ -60,6 +60,7 @@
 \newcommand{\SpaceMark}{\llap{\textcolor{black!60}{\normalfont\ttfamily\symbol{"2423}}}}
 \renewcommand{\FancyVerbSpaceBreak}{\discretionary{\SpaceMark}{}{}}
 \fvset{breakanywheresymbolpre=}
+\fvset{breaksymbolleft=\normalfont\ttfamily\small\symbol{"21AA}}  % hook arrow in the code font
 \makeatletter
 \g@addto@macro\FV@FormattingPrep@PreHook{%
   \hyphenpenalty=0 \exhyphenpenalty=9000 \doublehyphendemerits=0 }
