@@ -7,6 +7,7 @@ A4 landscape, three columns, at most 25 pages. The built file is [EWU_AIRStrike.
 
 ```sh
 make         # builds EWU_AIRStrike.pdf
+make theme   # builds preview/theme.pdf, a test page for the code colours
 make clean   # removes build/
 ```
 
@@ -25,6 +26,7 @@ On Overleaf, set the compiler to XeLaTeX and the main file to `main.tex`.
 | `config/code.tex` | Code font, highlighting, line wrapping |
 | `sections/` | One file per section |
 | `codes/` | The code, one folder per section |
+| `preview/` | Test page for the code theme, not part of the notebook |
 | `assets/` | Logo and JetBrains Mono |
 
 ## Add a code

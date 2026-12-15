@@ -37,6 +37,6 @@
 % Table of contents: plain title, dotted leaders everywhere, no extra gaps.
 \renewcommand{\tableofcontents}{%
   {\setlength{\baselineskip}{12.15pt}\rule{0pt}{8pt}\textbf{Contents}\par\@starttoc{toc}}}
-\renewcommand{\l@section}[2]{{\bfseries\@dottedtocline{1}{0em}{1.5em}{#1}{#2}}}
+\renewcommand{\l@section}[2]{{\bfseries\@dottedtocline{1}{0em}{1.5em}{#1}{\bfseries #2}}}
 \renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{2.3em}}
 \makeatother

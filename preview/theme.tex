@@ -1,0 +1,16 @@
+% Test page for the code theme. Build with: make theme
+\documentclass[10pt,a4paper,landscape]{article}
+\input{config/team}
+\input{config/layout}
+\input{config/colors}
+\input{config/headings}
+\input{config/code}
+\begin{document}
+\begin{multicols*}{3}
+  \section{Code Theme Preview}
+  \subsection{Every Kind of C++ Token}
+  \inputminted{cpp}{preview/theme.cpp}
+  \subsection{Shell Script}
+  \inputminted{bash}{codes/01-setup/stress.sh}
+\end{multicols*}
+\end{document}
