@@ -11,7 +11,7 @@
 
 % Section: navy title between two rules.
 \renewcommand{\section}[1]{%
-  \par\addvspace{11.6pt}%
+  \par\addvspace{\GapAbove}%
   \refstepcounter{section}%
   \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
   \@heading{\HeadingRule}{12.2pt}{4.4pt}%
@@ -24,7 +24,7 @@
   \if@nobreak
     \@subsectionbar{}{#1}%
   \else
-    \addvspace{4.7pt}%
+    \addvspace{\GapAbove}%
     \@subsectionbar{\HeadingRule}{#1}%
   \fi}
 \newcommand{\@subsectionbar}[2]{%
@@ -32,7 +32,7 @@
   \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#2}%
   \@heading{#1}{9.9pt}{3.5pt}{\small\bfseries\thesubsection\hspace{1em}#2}%
   \global\@nobreakfalse
-  \vskip 3pt\relax}
+  \nobreak\vskip\GapBelow\relax}
 
 % Table of contents: plain title, dotted leaders everywhere, no extra gaps.
 \renewcommand{\tableofcontents}{%

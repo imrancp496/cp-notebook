@@ -20,7 +20,7 @@ On Overleaf, set the compiler to XeLaTeX and the main file to `main.tex`.
 | `main.tex` | Order of the sections |
 | `config/team.tex` | Team name, members, page limit |
 | `config/colors.tex` | Codeforces rank colours |
-| `config/layout.tex` | Page size, margins, columns, header |
+| `config/layout.tex` | Page size, margins, columns, header, all vertical spacing |
 | `config/headings.tex` | Section bars and table of contents |
 | `config/code.tex` | Code font, highlighting, line wrapping |
 | `sections/` | One file per section |
@@ -41,6 +41,8 @@ Start every `\section` with a `\code` or `\subsection`.
 
 Up to 49 characters fit on one line. Longer lines wrap: the next line starts with `↪`,
 and `␣` at the end of the broken line means there is a space there. No `␣` means no space.
+
+Write formula lists with `\begin{formulas} \item ... \end{formulas}`, as in `sections/09-formulas.tex`.
 
 ## Change a handle's colour
 

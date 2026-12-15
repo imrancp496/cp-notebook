@@ -9,11 +9,46 @@
 
 \usemintedstyle{perldoc}
 \setminted{
-  fontsize=\small, baselinestretch=0.6,   % lines sit as tight as glyphs allow
+  fontsize=\small,
   breaklines, breakanywhere, breakautoindent,
   tabsize=4}
 \fvset{breakcollapsespaces=false}   % keep the space, see \SpaceMark
-\fvset{listparameters=\normallineskip-0.3pt\topsep0pt\partopsep0pt\parsep0pt}
+
+% Fixed line grid: every code line is exactly \CodeHeight + \CodeDepth tall,
+% whatever letters it contains. A wrapped line counts as that many lines.
+\newif\ifCodeBlank
+\newlength{\CodePitch}
+\setlength{\CodePitch}{\dimexpr\CodeHeight+\CodeDepth\relax}
+\renewcommand{\FancyVerbFormatLine}[1]{%
+  \begingroup
+  \setbox0=\hbox{#1}%
+  % fvextra calls this twice: to measure the line, then at full \linewidth.
+  \ifdim\wd0=0pt \global\CodeBlanktrue
+  \else\ifdim\wd0=\linewidth\else \global\CodeBlankfalse \fi\fi
+  \count0=\numexpr\dimexpr\dp0-\CodeDepth\relax/\dimexpr\CodePitch\relax\relax
+  \ht0=\CodeHeight \dp0=\dimexpr\CodeDepth+\count0\CodePitch\relax
+  \box0
+  \endgroup}
+\makeatletter
+\g@addto@macro\FV@FormattingPrep{%
+  \normalbaselineskip=\CodePitch
+  \baselineskip=0pt \lineskip=0pt \lineskiplimit=0pt}  % between code lines
+\g@addto@macro\FV@RaggedRight{\lineskiplimit=-\maxdimen}  % inside wrapped lines
+% A blank line is plain space, so it disappears at the top of a column.
+\newcommand{\PutCodeLine}{%
+  \ifCodeBlank \vskip\CodePitch \else \box\@tempboxa \fi}
+\renewcommand{\FV@ListProcessLine@iii}[1]{%
+  {\advance\interlinepenalty\clubpenalty\penalty\interlinepenalty}%
+  \PutCodeLine
+  \setbox\@tempboxa=\FV@ListProcessLine{#1}%
+  \let\FV@ProcessLine\FV@ListProcessLine@iv}
+\renewcommand{\FV@ListProcessLine@iv}[1]{%
+  \penalty\interlinepenalty
+  \PutCodeLine
+  \setbox\@tempboxa=\FV@ListProcessLine{#1}}
+\makeatother
+\fvset{backgroundcolorboxoverlap=0pt}  % would pull every line up by 0.25pt
+\fvset{listparameters=\topsep0pt\partopsep0pt\parsep0pt}
 
 % Wrapped lines: the continuation starts with a hook arrow, and the broken line
 % ends with an open box if, and only if, there was a space at that point.

@@ -14,16 +14,23 @@
 \graphicspath{{assets/}}
 \hypersetup{pdftitle={\TeamName{} Notebook}}
 
+% Vertical spacing. These five values control every gap in the notebook.
+\newcommand{\GapAbove}{5.2pt}     % content -> next section or subsection bar
+\newcommand{\GapBelow}{2.8pt}     % section or subsection bar -> content
+\newcommand{\CodeHeight}{7.2pt}   % code line: part above the baseline
+\newcommand{\CodeDepth}{2pt}      % code line: part below the baseline
+\newcommand{\FormulaSkip}{17pt}   % distance between formula lines
+
 % Columns
 \setlength{\columnsep}{10.5pt}
 \setlength{\columnseprule}{1pt}
 \setlength{\multicolsep}{0pt}
 \raggedcolumns
-% Fill each column completely, but never strand a heading at the bottom
-% or leave a single line of code on its own.
+% Fill each column: a heading starts wherever it fits with one line below it.
+% A heading never ends a column and the last line of a block is never alone.
 \makeatletter
 \@beginparpenalty=10000 \@endparpenalty=0 \@itempenalty=0
-\clubpenalty=10000 \widowpenalty=10000
+\clubpenalty=0 \widowpenalty=10000
 \makeatother
 
 % Compact text
@@ -31,6 +38,9 @@
 \setlength{\parskip}{0pt}
 \setlength{\topskip}{1pt}
 \setlist{nosep,leftmargin=1.2em}
+\newlist{formulas}{itemize}{1}
+\setlist[formulas]{label=\textbullet,nosep,leftmargin=1.2em,
+  before=\setlength{\baselineskip}{\FormulaSkip}\setlength{\lineskiplimit}{-\maxdimen}}
 \emergencystretch=2em
 \AtBeginDocument{%
   \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}%
