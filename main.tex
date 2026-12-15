@@ -1,0 +1,27 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper,landscape]{article}
+
+\input{config/team}      % team name, members, page limit  <- edit this first
+\input{config/layout}    % page size, margins, fonts, header
+\input{config/colors}    % Codeforces rank colours
+\input{config/headings}  % section / subsection bars, table of contents
+\input{config/code}      % code listings and the \code command
+
+\begin{document}
+
+\input{sections/00-cover}
+
+\begin{multicols*}{3}
+  \tableofcontents
+  \input{sections/01-setup}
+  \input{sections/02-math}
+  \input{sections/03-data-structures}
+  \input{sections/04-graph}
+  \input{sections/05-string}
+  \input{sections/06-dp}
+  \input{sections/07-geometry}
+  \input{sections/08-others}
+  \input{sections/09-formulas}
+\end{multicols*}
+
+\end{document}

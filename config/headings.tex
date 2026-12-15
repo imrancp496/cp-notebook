@@ -1,0 +1,42 @@
+\makeatletter
+\newcommand{\HeadingRule}{\hrule height 1pt\relax}
+
+% \@heading{rule above?}{height}{depth}{text}
+\newcommand{\@heading}[4]{%
+  #1%
+  \nobreak\hbox to\linewidth{\vrule width 0pt height #2 depth #3\relax #4\hfil}%
+  \nobreak\HeadingRule\nobreak}
+
+\setcounter{secnumdepth}{2}
+
+% Section: navy title between two rules.
+\renewcommand{\section}[1]{%
+  \par\addvspace{11.6pt}%
+  \refstepcounter{section}%
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
+  \@heading{\HeadingRule}{12.2pt}{4.4pt}%
+    {\large\bfseries\color{heading}\thesection\hspace{1em}#1}%
+  \global\@nobreaktrue}
+
+% Subsection: directly after a section it shares the section's lower rule.
+\renewcommand{\subsection}[1]{%
+  \par
+  \if@nobreak
+    \@subsectionbar{}{#1}%
+  \else
+    \addvspace{4.7pt}%
+    \@subsectionbar{\HeadingRule}{#1}%
+  \fi}
+\newcommand{\@subsectionbar}[2]{%
+  \refstepcounter{subsection}%
+  \addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#2}%
+  \@heading{#1}{9.9pt}{3.5pt}{\small\bfseries\thesubsection\hspace{1em}#2}%
+  \global\@nobreakfalse
+  \vskip 3pt\relax}
+
+% Table of contents: plain title, dotted leaders everywhere, no extra gaps.
+\renewcommand{\tableofcontents}{%
+  {\setlength{\baselineskip}{12.15pt}\rule{0pt}{8pt}\textbf{Contents}\par\@starttoc{toc}}}
+\renewcommand{\l@section}[2]{{\bfseries\@dottedtocline{1}{0em}{1.5em}{#1}{#2}}}
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{2.3em}}
+\makeatother

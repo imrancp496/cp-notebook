@@ -1,0 +1,48 @@
+# cp-notebook
+
+ICPC-style team notebook of **EWU_AIRStrike** (East West University).
+A4 landscape, three columns, at most 25 pages. The built file is [EWU_AIRStrike.pdf](EWU_AIRStrike.pdf).
+
+## Build
+
+```sh
+make         # builds EWU_AIRStrike.pdf
+make clean   # removes build/
+```
+
+Needs a TeX distribution with XeLaTeX, latexmk and minted (TeX Live, MacTeX or TinyTeX).
+On Overleaf, set the compiler to XeLaTeX and the main file to `main.tex`.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `main.tex` | Order of the sections |
+| `config/team.tex` | Team name, members, page limit |
+| `config/colors.tex` | Codeforces rank colours |
+| `config/layout.tex` | Page size, margins, columns, header |
+| `config/headings.tex` | Section bars and table of contents |
+| `config/code.tex` | Code font, highlighting, line wrapping |
+| `sections/` | One file per section |
+| `codes/` | The code, one folder per section |
+| `assets/` | Logo and JetBrains Mono |
+
+## Add a code
+
+1. Save the file, for example `codes/04-graph/bfs.cpp`.
+2. Add a line to `sections/04-graph.tex`:
+
+   ```latex
+   \code{BFS (Breadth First Search)}{04-graph/bfs.cpp}
+   ```
+
+For other languages: `\code[bash]{Title}{path}`. Numbering and contents update by themselves.
+Start every `\section` with a `\code` or `\subsection`.
+
+Up to 49 characters fit on one line. Longer lines wrap: the next line starts with `↪`,
+and `␣` at the end of the broken line means there is a space there. No `␣` means no space.
+
+## Change a handle's colour
+
+In `config/team.tex`, wrap the handle in its rank:
+`\newbie` `\pupil` `\specialist` `\expert` `\candidatemaster` `\master`.

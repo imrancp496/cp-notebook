@@ -1,0 +1,39 @@
+\usepackage{minted}
+
+% Ligatures are off so that <=, !=, -> print exactly as they are typed.
+\setmonofont{JetBrainsMono}[
+  Path=assets/fonts/, Extension=.ttf,
+  UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic,
+  Contextuals=AlternateOff, Ligatures=ResetAll]
+
+\usemintedstyle{perldoc}
+\setminted{
+  fontsize=\small, baselinestretch=0.6,   % lines sit as tight as glyphs allow
+  breaklines, breakanywhere, breakautoindent,
+  tabsize=4}
+\fvset{breakcollapsespaces=false}   % keep the space, see \SpaceMark
+\fvset{listparameters=\normallineskip-0.3pt\topsep0pt\partopsep0pt\parsep0pt}
+
+% Wrapped lines: the continuation starts with a hook arrow, and the broken line
+% ends with an open box if, and only if, there was a space at that point.
+%   int a =[_]        a space goes here
+%   some_long_na      no mark: the next line joins directly
+% TeX charges \hyphenpenalty for a break that prints a mark and \exhyphenpenalty
+% for one that does not, so lines break at spaces whenever possible.
+\newcommand{\SpaceMark}{\llap{\textcolor{black!60}{\normalfont\ttfamily\symbol{"2423}}}}
+\renewcommand{\FancyVerbSpaceBreak}{\discretionary{\SpaceMark}{}{}}
+\setminted{breakanywheresymbolpre=}
+\makeatletter
+\g@addto@macro\FV@FormattingPrep@PreHook{%
+  \hyphenpenalty=0 \exhyphenpenalty=9000 \doublehyphendemerits=0 }
+\makeatother
+
+% The style underlines namespaces (std); print them like all other code.
+\setminted{formatcom=\let\underline\relax}
+
+% \code[language]{Title}{path inside codes/}
+% Adds a numbered subsection and prints the file. The language is cpp by default.
+\newcommand{\code}[3][cpp]{%
+  \subsection{#2}%
+  \inputminted{#1}{codes/#3}}

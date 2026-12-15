@@ -1,0 +1,52 @@
+% The left margin is wider than the right one on purpose (binding / stapling).
+\usepackage[
+  left=8mm, right=2mm, top=8.3mm, bottom=2.4mm,
+  headheight=13pt, headsep=3.8pt, footskip=4pt
+]{geometry}
+
+\usepackage{fontspec}              % body text: Latin Modern (the default)
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\graphicspath{{assets/}}
+\hypersetup{pdftitle={\TeamName{} Notebook}}
+
+% Columns
+\setlength{\columnsep}{10.5pt}
+\setlength{\columnseprule}{1pt}
+\setlength{\multicolsep}{0pt}
+\raggedcolumns
+% Fill each column completely, but never strand a heading at the bottom
+% or leave a single line of code on its own.
+\makeatletter
+\@beginparpenalty=10000 \@endparpenalty=0 \@itempenalty=0
+\clubpenalty=10000 \widowpenalty=10000
+\makeatother
+
+% Compact text
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\topskip}{1pt}
+\setlist{nosep,leftmargin=1.2em}
+\emergencystretch=2em
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}%
+  \setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}}
+
+% Header
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{heading}{\textbf{\TeamName{} (\University)}}}
+\fancyhead[R]{Page \thepage}
+\renewcommand{\headrulewidth}{1pt}
+\renewcommand{\headruleskip}{-1pt}
+
+% Page-limit warning
+\AddToHook{enddocument/afterlastpage}{%
+  \ifnum\ReadonlyShipoutCounter>\PageLimit\relax
+    \PackageWarningNoLine{notebook}{\the\ReadonlyShipoutCounter\space pages,
+      over the limit of \PageLimit}%
+  \fi}
