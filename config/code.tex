@@ -57,7 +57,15 @@
 %   some_long_na      no mark: the next line joins directly
 % TeX charges \hyphenpenalty for a break that prints a mark and \exhyphenpenalty
 % for one that does not, so lines break at spaces whenever possible.
-\newcommand{\SpaceMark}{\llap{\textcolor{black!60}{\normalfont\ttfamily\symbol{"2423}}}}
+\newcommand{\SpaceMarkWidth}{7pt}
+\newcommand{\SpaceMarkHeight}{3.6pt}
+\newcommand{\SpaceMark}{\hbox to 0pt{{%
+  \kern-4.1pt   % start inside the empty cell of the space
+  \normalcolor
+  \vrule width 0.9pt height \dimexpr\SpaceMarkHeight-1pt\relax depth 1pt
+  \vrule width \dimexpr\SpaceMarkWidth-1.8pt\relax height -0.1pt depth 1pt
+  \vrule width 0.9pt height \dimexpr\SpaceMarkHeight-1pt\relax depth 1pt
+  }\hss}}
 \renewcommand{\FancyVerbSpaceBreak}{\discretionary{\SpaceMark}{}{}}
 \fvset{breakanywheresymbolpre=}
 \fvset{breaksymbolleft=\normalfont\ttfamily\small\symbol{"21AA}}  % hook arrow in the code font
