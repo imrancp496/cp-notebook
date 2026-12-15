@@ -1,0 +1,26 @@
+% Monokai for white paper: the original hues, darkened so that they stay readable
+% in print. The original screen colour is in the comment.
+\definecolor{hl-k}{HTML}{D4145A}  % keyword    F92672 pink
+\definecolor{hl-o}{HTML}{D4145A}  % operator   F92672 pink
+\definecolor{hl-t}{HTML}{007A99}  % type       66D9EF cyan
+\definecolor{hl-f}{HTML}{427A00}  % function   A6E22E green
+\definecolor{hl-p}{HTML}{BF5B00}  % parameter  FD971F orange
+\definecolor{hl-s}{HTML}{8A6A00}  % string     E6DB74 yellow
+\definecolor{hl-e}{HTML}{7A3FE0}  % escape     AE81FF purple
+\definecolor{hl-n}{HTML}{7A3FE0}  % number     AE81FF purple
+\definecolor{hl-c}{HTML}{75715E}  % comment    75715E gray
+
+% One command per class, used by the files that tools/highlight.py writes.
+% Keywords are bold so that they also stand out in black-and-white prints.
+\newcommand{\HLk}[1]{{\color{hl-k}\bfseries #1}}
+\newcommand{\HLo}[1]{{\color{hl-o}#1}}
+\newcommand{\HLt}[1]{{\color{hl-t}#1}}
+\newcommand{\HLf}[1]{{\color{hl-f}#1}}
+\newcommand{\HLp}[1]{{\color{hl-p}#1}}
+\newcommand{\HLs}[1]{{\color{hl-s}#1}}
+\newcommand{\HLe}[1]{{\color{hl-e}#1}}
+\newcommand{\HLn}[1]{{\color{hl-n}#1}}
+\newcommand{\HLc}[1]{{\color{hl-c}#1}}
+\newcommand{\HLbs}{\symbol{92}}    % backslash
+\newcommand{\HLob}{\symbol{123}}   % {
+\newcommand{\HLcb}{\symbol{125}}   % }

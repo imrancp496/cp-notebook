@@ -1,5 +1,4 @@
 build/
-_minted*/
 .DS_Store
 *.aux
 *.log
@@ -9,3 +8,4 @@ _minted*/
 *.fdb_latexmk
 *.synctex.gz
 *.xdv
+__pycache__/

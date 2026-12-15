@@ -11,7 +11,7 @@ make theme   # builds preview/theme.pdf, a test page for the code colours
 make clean   # removes build/
 ```
 
-Needs a TeX distribution with XeLaTeX, latexmk and minted (TeX Live, MacTeX or TinyTeX).
+Needs a TeX distribution with XeLaTeX and latexmk (TeX Live, MacTeX or TinyTeX) and Python 3.
 On Overleaf, set the compiler to XeLaTeX and the main file to `main.tex`.
 
 ## Layout
@@ -23,7 +23,9 @@ On Overleaf, set the compiler to XeLaTeX and the main file to `main.tex`.
 | `config/colors.tex` | Codeforces rank colours |
 | `config/layout.tex` | Page size, margins, columns, header, all vertical spacing |
 | `config/headings.tex` | Section bars and table of contents |
-| `config/code.tex` | Code font, highlighting, line wrapping |
+| `config/theme.tex` | Code colours (Monokai, darkened for paper) |
+| `config/code.tex` | Code font, line grid, line wrapping |
+| `tools/highlight.py` | Finds keywords, types, functions and so on; runs on every build |
 | `sections/` | One file per section |
 | `codes/` | The code, one folder per section |
 | `preview/` | Test page for the code theme, not part of the notebook |
@@ -38,7 +40,8 @@ On Overleaf, set the compiler to XeLaTeX and the main file to `main.tex`.
    \code{BFS (Breadth First Search)}{04-graph/bfs.cpp}
    ```
 
-For other languages: `\code[bash]{Title}{path}`. Numbering and contents update by themselves.
+The file extension sets the language: `.cpp`, `.h`, `.java`, `.sh` and `.py` are coloured, anything else
+is printed plain. Numbering and contents update by themselves.
 Start every `\section` with a `\code` or `\subsection`.
 
 Up to 49 characters fit on one line. Longer lines wrap: the next line starts with `↪`,

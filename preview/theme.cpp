@@ -19,10 +19,12 @@ using namespace std;
 namespace geo { const double PI = acos(-1.0); }
 using ll = long long;
 typedef pair<int, int> pii;
+#define ld long double
+#define pb push_back
+#define rep(i, n) for (int i = 0; i < n; i++)
 const int MOD = 1e9 + 7;
 constexpr int N = 200'005;
-static int cnt[N];
-extern int shared_value;
+static int cnt[N]; extern int shared_value;
 
 // ---- built-in types ----
 bool b1 = true, b2 = false;
@@ -32,10 +34,7 @@ unsigned int u1 = 42u;
 long l1 = 42L; long long ll1 = 42LL;
 float f1 = 1.5f; double d1 = 3.14, d2 = 1e-9;
 size_t st = 10; int64_t i64 = 1;
-__int128 big = 1;
-int* ptr = nullptr;
-
-// ---- number formats ----
+__int128 big = 1; int* ptr = nullptr;
 int hex_n = 0xFF, bin_n = 0b1010, oct_n = 017;
 
 // ---- strings ----
@@ -83,7 +82,6 @@ class Circle final : public Shape {
 // ---- templates ----
 template<class T, int K = 2>
 struct Box { T val[K]; };
-
 template<typename T>
 inline T maxOf(const T& a, const T& b) {
   return a > b ? a : b;
@@ -137,8 +135,7 @@ void memory() {
   } catch (const exception& e) {
     cerr << e.what() << endl;
   }
-  int* p = new int(5);
-  delete p;
+  int* p = new int(5); delete p;
   double d = static_cast<double>(7) / 2;
   static_assert(sizeof(int) == 4, "int size");
   (void)d;
@@ -148,8 +145,10 @@ void memory() {
 int main() {
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
+  ld ratio = (ld)1 / 3, top = INT_MAX;
+  rep(i, 3) ratio += i;
   map<string, vector<pii>> mp;
-  mp["key"].push_back({1, 2});
+  mp["key"].pb({1, 2});
   for (const auto& [key, val] : mp)
     cout << key << ' ' << sz(val) << '\n';
   auto cmp = [&](int a, int b) { return a > b; };

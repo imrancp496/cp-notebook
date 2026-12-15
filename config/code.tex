@@ -1,4 +1,4 @@
-\usepackage{minted}
+\usepackage{fvextra}
 
 % Ligatures are off so that <=, !=, -> print exactly as they are typed.
 \setmonofont{JetBrainsMono}[
@@ -7,12 +7,12 @@
   ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic,
   Contextuals=AlternateOff, Ligatures=ResetAll]
 
-\usemintedstyle{perldoc}
-\setminted{
+\input{config/theme}   % colours
+
+\fvset{
+  commandchars=\\\{\},
   fontsize=\small,
-  breaklines, breakanywhere, breakautoindent,
-  tabsize=4}
-\fvset{breakcollapsespaces=false}   % keep the space, see \SpaceMark
+  breaklines, breakanywhere, breakautoindent, breaknonspaceingroup}
 
 % Fixed line grid: every code line is exactly \CodeHeight + \CodeDepth tall,
 % whatever letters it contains. A wrapped line counts as that many lines.
@@ -47,6 +47,7 @@
   \PutCodeLine
   \setbox\@tempboxa=\FV@ListProcessLine{#1}}
 \makeatother
+\fvset{breakcollapsespaces=false}     % keep the space, see \SpaceMark
 \fvset{backgroundcolorboxoverlap=0pt}  % would pull every line up by 0.25pt
 \fvset{listparameters=\topsep0pt\partopsep0pt\parsep0pt}
 
@@ -58,17 +59,18 @@
 % for one that does not, so lines break at spaces whenever possible.
 \newcommand{\SpaceMark}{\llap{\textcolor{black!60}{\normalfont\ttfamily\symbol{"2423}}}}
 \renewcommand{\FancyVerbSpaceBreak}{\discretionary{\SpaceMark}{}{}}
-\setminted{breakanywheresymbolpre=}
+\fvset{breakanywheresymbolpre=}
 \makeatletter
 \g@addto@macro\FV@FormattingPrep@PreHook{%
   \hyphenpenalty=0 \exhyphenpenalty=9000 \doublehyphendemerits=0 }
 \makeatother
 
-% The style underlines namespaces (std); print them like all other code.
-\setminted{formatcom=\let\underline\relax}
-
-% \code[language]{Title}{path inside codes/}
-% Adds a numbered subsection and prints the file. The language is cpp by default.
-\newcommand{\code}[3][cpp]{%
-  \subsection{#2}%
-  \inputminted{#1}{codes/#3}}
+% \code{Title}{path inside codes/}
+% Adds a numbered subsection and prints the file. tools/highlight.py colours the
+% file before each build; the language follows from the file extension.
+\newcommand{\code}[2]{\subsection{#1}\printcode{codes/#2}}
+\newcommand{\printcode}[1]{%
+  \IfFileExists{build/highlight/#1.tex}%
+    {\VerbatimInput{build/highlight/#1.tex}}%
+    {\PackageError{notebook}{No highlighted copy of #1}%
+      {Check the path, and build with make or latexmk.}}}
