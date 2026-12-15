@@ -11,8 +11,8 @@
 \definecolor{hl-c}{HTML}{75715E}  % comment    75715E gray
 
 % One command per class, used by the files that tools/highlight.py writes.
-% Keywords are bold so that they also stand out in black-and-white prints.
-\newcommand{\HLk}[1]{{\color{hl-k}\bfseries #1}}
+% Only the colour differs: all code has the same weight (see config/code.tex).
+\newcommand{\HLk}[1]{{\color{hl-k}#1}}
 \newcommand{\HLo}[1]{{\color{hl-o}#1}}
 \newcommand{\HLt}[1]{{\color{hl-t}#1}}
 \newcommand{\HLf}[1]{{\color{hl-f}#1}}
