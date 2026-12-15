@@ -8,6 +8,8 @@ Only the Python standard library is needed.
 Token classes written to the output (colours are in config/theme.tex):
   k keyword   t type     f function   p parameter   s string
   e escape    n number   c comment    o operator    x plain text
+  d declared class or namespace name  h directive (#define)
+  i included file        b true/false l nullptr
 """
 import re
 import sys
@@ -160,6 +162,7 @@ class Cpp:
         self.t = real_tokens(tokens)
         self.types = types
         self.loops = loops    # macros such as rep(i, a, b)
+        self.namespaces = set(NAMESPACES)
         self.angle = {}       # index of template '<' -> index of its '>'
         self.angle_end = {}   # and the reverse
 
@@ -187,6 +190,8 @@ class Cpp:
                     j += 1
                 if self.is_id(j) and self.text(j + 1) not in ("::", "."):
                     self.types.add(self.text(j))
+            elif w == "namespace" and self.is_id(i + 1):
+                self.namespaces.add(self.text(i + 1))
             elif w == "using" and self.is_id(i + 1) and self.text(i + 2) == "=":
                 self.types.add(self.text(i + 1))
             elif w == "typedef":
@@ -324,7 +329,8 @@ class Cpp:
             if k.kind != "id" or k.cls == "p":
                 continue
             if w in CONSTANTS:
-                k.cls = "n"
+                k.cls = ("b" if w in ("true", "false") else
+                         "l" if w in ("nullptr", "NULL") else "n")
             elif w in KEYWORDS or (w in self.loops and prev not in (".", "->")):
                 k.cls = "k"
             elif w in BUILTIN:
@@ -352,8 +358,12 @@ class Cpp:
     def name_class(self, i, decl_scope):
         w, prev, nxt = self.text(i), self.text(i - 1), self.text(i + 1)
         member = prev in (".", "->")
-        if nxt == "::" or w in NAMESPACES or prev == "namespace":
+        if w in self.namespaces and (nxt == "::" or prev == "namespace"):
+            return "d"
+        if nxt == "::":
             return "t"
+        if prev in ("struct", "class", "union", "enum", "typename"):
+            return "d" if nxt != "." else "x"
         if not member and w in self.types:
             # "T name" declares a variable or function even if a type shares it
             if not (self.declares(i) and nxt in ("(", ";", ",", "=", ")")):
@@ -409,12 +419,12 @@ def highlight_cpp(src):
             continue
         real = real_tokens(toks)
         name = real[1].text if len(real) > 1 else ""
-        real[0].cls = "k"
+        real[0].cls = "h"
         if len(real) > 1:
-            real[1].cls = "k"
+            real[1].cls = "h"
         if name == "include":
             for k in real[2:]:
-                k.cls = "s"
+                k.cls = "i"
         elif name == "define" and len(real) > 2:
             macro, params, body = read_define(toks)
             Cpp(body, types, loops).run(in_block=True)
@@ -468,7 +478,7 @@ def highlight_simple(src, lang):
         k.cls = kind
         if kind == "w":
             after = src[m.end():m.end() + 1]
-            k.cls = ("n" if lang == "python" and text in ("True", "False", "None")
+            k.cls = ("b" if lang == "python" and text in ("True", "False", "None")
                      else "k" if text in keywords
                      else "f" if text in commands
                      or (lang == "python" and after == "(") else "x")

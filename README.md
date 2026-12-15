@@ -23,7 +23,8 @@ On Overleaf, set the compiler to XeLaTeX and the main file to `main.tex`.
 | `config/colors.tex` | Codeforces rank colours |
 | `config/layout.tex` | Page size, margins, columns, header, all vertical spacing |
 | `config/headings.tex` | Section bars and table of contents |
-| `config/theme.tex` | Code colours (Monokai, darkened for paper) |
+| `config/theme.tex` | Choice of code theme: `perldoc` (current) or `monokai` |
+| `config/themes/` | The colours of each theme |
 | `config/code.tex` | Code font, line grid, line wrapping |
 | `tools/highlight.py` | Finds keywords, types, functions and so on; runs on every build |
 | `sections/` | One file per section |

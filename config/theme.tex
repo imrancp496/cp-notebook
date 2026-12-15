@@ -1,14 +1,5 @@
-% Monokai for white paper: the original hues, darkened so that they stay readable
-% in print. The original screen colour is in the comment.
-\definecolor{hl-k}{HTML}{D4145A}  % keyword    F92672 pink
-\definecolor{hl-o}{HTML}{D4145A}  % operator   F92672 pink
-\definecolor{hl-t}{HTML}{007A99}  % type       66D9EF cyan
-\definecolor{hl-f}{HTML}{427A00}  % function   A6E22E green
-\definecolor{hl-p}{HTML}{BF5B00}  % parameter  FD971F orange
-\definecolor{hl-s}{HTML}{8A6A00}  % string     E6DB74 yellow
-\definecolor{hl-e}{HTML}{7A3FE0}  % escape     AE81FF purple
-\definecolor{hl-n}{HTML}{7A3FE0}  % number     AE81FF purple
-\definecolor{hl-c}{HTML}{75715E}  % comment    75715E gray
+% Code colours. Pick a file from config/themes/: perldoc or monokai.
+\input{config/themes/perldoc}
 
 % One command per class, used by the files that tools/highlight.py writes.
 % Only the colour differs: all code has the same weight (see config/code.tex).
@@ -21,6 +12,11 @@
 \newcommand{\HLe}[1]{{\color{hl-e}#1}}
 \newcommand{\HLn}[1]{{\color{hl-n}#1}}
 \newcommand{\HLc}[1]{{\color{hl-c}#1}}
+\newcommand{\HLd}[1]{{\color{hl-d}#1}}
+\newcommand{\HLh}[1]{{\color{hl-h}#1}}
+\newcommand{\HLi}[1]{{\color{hl-i}#1}}
+\newcommand{\HLb}[1]{{\color{hl-b}#1}}
+\newcommand{\HLl}[1]{{\color{hl-l}#1}}
 \newcommand{\HLbs}{\symbol{92}}    % backslash
 \newcommand{\HLob}{\symbol{123}}   % {
 \newcommand{\HLcb}{\symbol{125}}   % }
