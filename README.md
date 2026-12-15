@@ -1,7 +1,7 @@
 # cp-notebook
 
 ICPC-style team notebook of **EWU_AIRStrike** (East West University).
-A4 landscape, three columns, at most 25 pages. The built file is [EWU_AIRStrike.pdf](EWU_AIRStrike.pdf).
+A4 landscape, three columns (four on the geometry page), at most 25 pages. The built file is [EWU_AIRStrike.pdf](EWU_AIRStrike.pdf).
 
 ## Build
 
@@ -26,9 +26,11 @@ On Overleaf, set the compiler to XeLaTeX and the main file to `main.tex`.
 | `config/theme.tex` | Choice of code theme: `perldoc` (current) or `monokai` |
 | `config/themes/` | The colours of each theme |
 | `config/code.tex` | Code font, line grid, line wrapping |
+| `config/figures.tex` | Colours, line styles and layout of the geometry page |
 | `tools/highlight.py` | Finds keywords, types, functions and so on; runs on every build |
 | `sections/` | One file per section |
 | `codes/` | The code, one folder per section |
+| `figures/` | The diagrams, one TikZ file each |
 | `preview/` | Test page for the code theme, not part of the notebook |
 | `assets/` | Logo and JetBrains Mono |
 
@@ -49,6 +51,18 @@ Up to 49 characters fit on one line. Longer lines wrap: the next line starts wit
 and `␣` at the end of the broken line means there is a space there. No `␣` means no space.
 
 Write formula lists with `\begin{formulas} \item ... \end{formulas}`, as in `sections/09-formulas.tex`.
+
+## Add a diagram
+
+Draw it in `figures/<name>.tex` and add a card to `sections/10-figures.tex`:
+
+```latex
+\card{Title}{<name>}{text left of the figure}{full-width text below, or empty}
+```
+
+Each quantity has one colour in the drawings and in the formulas: `\Qa` is a blue *a* and the line
+style `qa` draws the blue side. The full list is at the top of `config/figures.tex`.
+The page is full, so a new card needs another one removed or shortened.
 
 ## Change a handle's colour
 

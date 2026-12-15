@@ -1,0 +1,16 @@
+\begin{tikzpicture}[figure]
+  % segment = sector - triangle
+  \def\r{.75}
+  \foreach \i in {0,1,2} {
+    \coordinate (O\i) at (\i*2.35,0);
+    \coordinate (A\i) at ($(O\i)+(35:\r)$); \coordinate (B\i) at ($(O\i)+(145:\r)$);}
+  \fill[fig-mark] (A0) arc[start angle=35,end angle=145,radius=\r]--cycle;
+  \fill[fig-mark] (O1)--(A1) arc[start angle=35,end angle=145,radius=\r]--cycle;
+  \fill[fig-mark] (O2)--(A2)--(B2)--cycle;
+  \draw[qa] (A0) arc[start angle=35,end angle=145,radius=\r]; \draw[qb] (A0)--(B0);
+  \draw[helper] (A0)--(O0)--(B0);
+  \draw[qa] (A1) arc[start angle=35,end angle=145,radius=\r]; \draw[qr] (A1)--(O1)--(B1);
+  \draw[helper] (A2) arc[start angle=35,end angle=145,radius=\r]; \draw[qb] (A2)--(B2); \draw[qr] (A2)--(O2)--(B2);
+  \node[font=\small] at (1.175,.45) {$=$}; \node[font=\small] at (3.525,.45) {$-$};
+  \node[below] at (O0) {segment}; \node[below] at (O1) {sector}; \node[below] at (O2) {triangle};
+\end{tikzpicture}%

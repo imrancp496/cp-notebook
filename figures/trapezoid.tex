@@ -1,0 +1,10 @@
+\begin{tikzpicture}[figure]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.4,0); \coordinate (C) at (1.85,.95); \coordinate (D) at (.45,.95);
+  \coordinate (H) at (C |- A);
+  \draw[body] (A)--(B)--(C)--(D)--cycle;
+  \pic[right mark] {right angle=A--H--C};
+  \draw[qh,dashes] (C)--(H) node[pos=.28,left]{$\Qh$};
+  \draw[qg] ($(A)!.5!(D)$)--($(B)!.5!(C)$) node[pos=.4,above]{$\Qg{m}$};
+  \draw[qa] (D)--(C) node[midway,above]{$\Qa$};
+  \draw[qb] (A)--(B) node[midway,below]{$\Qb$};
+\end{tikzpicture}%

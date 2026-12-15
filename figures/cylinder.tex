@@ -1,0 +1,11 @@
+\begin{tikzpicture}[figure]
+  \def\r{.68} \def\b{.22} \def\h{1.1}
+  \fill[fig-fill] (-\r,\h)--(-\r,0) arc[start angle=180,end angle=360,x radius=\r,y radius=\b]--(\r,\h)--cycle;
+  \draw[body,fill=fig-fill!55!white] (0,\h) ellipse[x radius=\r,y radius=\b];
+  \draw (-\r,\h)--(-\r,0) arc[start angle=180,end angle=360,x radius=\r,y radius=\b]--(\r,\h);
+  \draw[hidden] (\r,0) arc[start angle=0,end angle=180,x radius=\r,y radius=\b];
+  \draw[qh,dashes] (0,0)--(0,\h) node[midway,right]{$\Qh$};
+  \draw[qr] (0,\h)--(\r,\h) node[pos=.4,above,inner sep=1pt]{$\Qr$};
+  \draw[qr,dashes] (0,0)--(\r,0);
+  \Point{0,0} \Point{0,\h}
+\end{tikzpicture}%

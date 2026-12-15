@@ -1,0 +1,14 @@
+\begin{tikzpicture}[figure]
+  % Any base. The apex sees the outline of the base at t = 5.39 and t = 163.77 degrees.
+  \def\X{cos(\t)+.06*cos(2*\t)-.04*sin(3*\t)} \def\Y{.27*sin(\t)+.05*sin(2*\t)}
+  \begin{scope}[scale=.8]
+  \coordinate (T) at (.15,1.45);
+  \draw[fill=fig-fill] (T)--plot[domain=163.77:365.39,samples=80,variable=\t] ({\X},{\Y})--cycle;
+  \fill[fig-mark] plot[domain=0:360,samples=120,variable=\t] ({\X},{\Y});
+  \draw (T)--plot[domain=163.77:365.39,samples=80,variable=\t] ({\X},{\Y})--cycle;
+  \draw[hidden] plot[domain=5.39:163.77,samples=60,variable=\t] ({\X},{\Y});
+  \draw[qh,dashes] (T)--(.15,0) node[pos=.5,right]{$\Qh$};
+  \node at (-.4,-.02) {$B$};
+  \Point{.15,0}
+  \end{scope}
+\end{tikzpicture}%

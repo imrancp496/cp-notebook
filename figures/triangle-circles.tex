@@ -1,0 +1,20 @@
+\begin{tikzpicture}[figure]
+  % Vertices at 120, 205 and 335 degrees on the circumcircle, so A=65, B=72.5, C=42.5.
+  % With O at the origin, the incentre is the sum of the three arc midpoints.
+  \def\R{1}
+  \pgfmathsetmacro\r{4*\R*sin(32.5)*sin(36.25)*sin(21.25)}
+  \coordinate (A) at (120:\R); \coordinate (B) at (205:\R); \coordinate (C) at (335:\R);
+  \coordinate (O) at (0,0);
+  \coordinate (I) at ($(270:\R)+(47.5:\R)+(162.5:\R)$);
+  \draw[qR] (O) circle[radius=\R];
+  \fill[fig-fill] (A)--(B)--(C)--cycle;
+  \draw[qr,fill=q-r!8] (I) circle[radius=\r];
+  \draw[qa] (B)--(C) node[midway,below]{$\Qa$};
+  \draw[qb] (C)--(A) node[pos=.45,above right,inner sep=.4pt]{$\Qb$};
+  \draw[qc] (A)--(B) node[pos=.4,left,inner sep=2pt]{$\Qc$};
+  \draw[qr] (I)--($(B)!(I)!(C)$) node[pos=.55,left]{$\Qr$};
+  \draw[qR] (O)--(10:\R) node[pos=.7,below]{$\QR$};
+  \Point[q-r]{I} \Point[q-R]{O}
+  \node[above left,inner sep=.6pt] at (I) {$I$}; \node[above,inner sep=1.8pt] at (O) {$O$};
+  \node[above left] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$};
+\end{tikzpicture}%

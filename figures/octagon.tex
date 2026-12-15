@@ -1,0 +1,9 @@
+\begin{tikzpicture}[figure]
+  \def\R{.68}
+  \foreach \k in {0,...,7} \coordinate (P\k) at (22.5+\k*45:\R);
+  \draw[body] (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--(P7)--cycle;
+  \draw[qr] (0,0)--($(P5)!.5!(P6)$) node[midway,right]{$\Qr$};
+  \draw[qR] (0,0)--(P5) node[pos=.42,above left,inner sep=.5pt]{$\QR$};
+  \draw[qa] (P5)--(P6) node[midway,below]{$\Qa$};
+  \fill (0,0) circle[radius=.9pt];
+\end{tikzpicture}%

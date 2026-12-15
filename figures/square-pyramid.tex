@@ -1,0 +1,13 @@
+\begin{tikzpicture}[figure,camera={22}{17}]
+  \def\s{.7} \def\h{1.3}
+  \coordinate (P) at (\s,-\s,0); \coordinate (Q) at (\s,\s,0); \coordinate (U) at (-\s,\s,0); \coordinate (V) at (-\s,-\s,0);
+  \coordinate (T) at (0,0,\h); \coordinate (O) at (0,0,0); \coordinate (M) at (0,\s,0);
+  \fill[fig-fill] (T)--(P)--(Q)--(U)--cycle;
+  \draw[hidden] (P)--(V)--(U) (V)--(T);
+  \draw[qh,dashes] (O)--(T) node[pos=.42,left,inner sep=1.2pt]{$\Qh$};
+  \draw[helper] (O)--(M); \pic[right mark,angle radius=3pt] {right angle=M--O--T};
+  \draw (T)--(P) (T)--(Q) (T)--(U);
+  \draw[qc] (T)--(M) node[pos=.6,right,inner sep=.8pt]{$\Ql$};
+  \draw[qa] (P)--(Q) node[midway,below]{$\Qa$}; \draw[qa] (Q)--(U) node[midway,below right]{$\Qa$};
+  \Point{O}
+\end{tikzpicture}%

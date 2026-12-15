@@ -1,0 +1,19 @@
+\begin{tikzpicture}[figure]
+  \def\R{.88} \def\r{.68} \def\d{1.15}
+  \pgfmathsetmacro\x{(\d*\d+\R*\R-\r*\r)/(2*\d)} \pgfmathsetmacro\h{sqrt(\R*\R-\x*\x)}
+  \coordinate (O) at (0,0); \coordinate (Q) at (\d,0); \coordinate (X) at (\x,0);
+  \coordinate (A) at (\x,\h); \coordinate (B) at (\x,-\h);
+  \fill[fig-fill] (O) circle[radius=\R] (Q) circle[radius=\r];
+  \begin{scope}\clip (O) circle[radius=\R]; \fill[fig-mark] (Q) circle[radius=\r];\end{scope}
+  \draw (O) circle[radius=\R] (Q) circle[radius=\r];
+  \pic[ang,angle radius=5pt] {angle=B--O--A}; \pic[ang,angle radius=5pt] {angle=A--Q--B};
+  \pic[right mark] {right angle=Q--X--A};
+  \draw[qh] (X)--(A) node[pos=.38,left]{$\Qh$}; \draw[qh,dashes] (X)--(B);
+  \draw[qR] (O)--(A) node[midway,above left,inner sep=.5pt]{$\QR$}; \draw[qR,dashes] (O)--(B);
+  \draw[qr] (Q)--(A) node[midway,above right,inner sep=1pt]{$\Qr$}; \draw[qr,dashes] (Q)--(B);
+  \draw[qd] (O)--(Q);
+  \draw[qd,size] (0,-.97)--(\x,-.97) node[midway,below]{$x$};
+  \draw[qd,size] (\x,-.97)--(\d,-.97) node[midway,below,xshift=1.5pt]{$\Qd-x$};
+  \Point{O} \Point{Q}
+  \node[left,inner sep=2pt] at (O) {$\Qt{\alpha}$}; \node[right,inner sep=2.5pt] at (Q) {$\Qt{\beta}$};
+\end{tikzpicture}%

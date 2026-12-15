@@ -1,0 +1,10 @@
+\begin{tikzpicture}[figure]
+  \def\R{.66}
+  \foreach \k in {0,...,4} \coordinate (P\k) at (90+\k*72:\R);
+  \draw[body] (P0)--(P1)--(P2)--(P3)--(P4)--cycle;
+  \draw[qg] (P1)--(P4) node[midway,above]{$\Qg{d}$};
+  \draw[qr] (0,0)--($(P2)!.5!(P3)$) node[midway,right]{$\Qr$};
+  \draw[qR] (0,0)--(P2) node[pos=.42,above left,inner sep=.5pt]{$\QR$};
+  \draw[qa] (P2)--(P3) node[midway,below]{$\Qa$};
+  \fill (0,0) circle[radius=.9pt];
+\end{tikzpicture}%

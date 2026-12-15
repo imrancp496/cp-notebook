@@ -1,0 +1,22 @@
+\begin{tikzpicture}[figure]
+  % N = 9, resting on a side. Vertices at 90+40k degrees.
+  \def\N{9} \def\R{1.06}
+  \pgfmathsetmacro\r{\R*cos(180/\N)}
+  \coordinate (O) at (0,0);
+  \foreach \k in {0,...,8} \coordinate (P\k) at (90+\k*360/\N:\R);
+  \draw[body] (P0) \foreach \k in {1,...,8} {--(P\k)} --cycle;
+  \coordinate (M) at ($(P1)!.5!(P2)$);
+  \pic[ang,angle radius=9pt] {angle=P6--O--P7};
+  \pic[ang] {angle=P4--P3--P2};
+  \draw[qR] (O)--(P6) node[pos=.6,below,inner sep=2.6pt]{$\QR$} (O)--(P7) node[pos=.66,above,inner sep=1.4pt]{$\QR$};
+  \draw[qr] (O)--(M) node[pos=.5,above right,inner sep=.4pt]{$\Qr$};
+  \pic[right mark] {right angle=O--M--P1};
+  \draw[qa] (P1)--(P2) node[midway,above left]{$\Qa$};
+  \draw[qh,size] (-1.26,-\r)--(-1.26,\R) node[pos=.38,left]{$\Qh$};
+  \draw[helper] (P0)--(-1.3,\R) (P4)--(-1.3,-\r);
+  \draw[qg,size] (P2 |- 0,-1.15)--(P7 |- 0,-1.15) node[midway,below]{$\Qg{w}$};
+  \draw[helper] (P2)--(P2 |- 0,-1.19) (P7)--(P7 |- 0,-1.19);
+  \Point{O}
+  \node at ($(O)+(-10:.45)$) {$\Qt{\theta}$};
+  \node at ($(P3)+(50:.36)$) {$\Qt{\varphi}$};
+\end{tikzpicture}%

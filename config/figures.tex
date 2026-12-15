@@ -1,0 +1,79 @@
+% Diagrams: colours, line styles and the \card command used by sections/10-figures.tex.
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc,arrows.meta}
+
+% One colour per quantity, the same in every diagram and every formula.
+\definecolor{q-a}{HTML}{1D4ED8}       % side a              blue
+\definecolor{q-b}{HTML}{15803D}       % side b              green
+\definecolor{q-c}{HTML}{92400E}       % side c, slant       brown
+\definecolor{q-d}{HTML}{475569}       % side d, distance d  slate
+\definecolor{q-h}{HTML}{0891B2}       % height              cyan
+\definecolor{q-r}{HTML}{DC2626}       % (small) radius      red
+\definecolor{q-R}{HTML}{7E22CE}       % big radius          violet
+\definecolor{q-t}{HTML}{EA580C}       % angles              orange
+\definecolor{q-g}{HTML}{DB2777}       % diagonals, cevians  pink
+\definecolor{fig-fill}{HTML}{E8F0FE}  % inside of a shape
+\definecolor{fig-mark}{HTML}{FFE27A}  % the part being measured
+
+% The same colours inside formulas: \Qa is a blue a, \Qt{\theta} an orange theta.
+\newcommand{\Qa}{\mathcolor{q-a}{a}}
+\newcommand{\Qb}{\mathcolor{q-b}{b}}
+\newcommand{\Qc}{\mathcolor{q-c}{c}}
+\newcommand{\Qd}{\mathcolor{q-d}{d}}
+\newcommand{\Ql}{\mathcolor{q-c}{\ell}}
+\newcommand{\Qh}{\mathcolor{q-h}{h}}
+\newcommand{\Qr}{\mathcolor{q-r}{r}}
+\newcommand{\QR}{\mathcolor{q-R}{R}}
+\newcommand{\Qt}[1]{\mathcolor{q-t}{#1}}
+\newcommand{\Qg}[1]{\mathcolor{q-g}{#1}}
+
+\tikzset{
+  figure/.style={line width=.55pt, line join=round, line cap=round,
+    font=\scriptsize, inner sep=1.5pt, outer sep=0pt, baseline=(current bounding box.center)},
+  body/.style={draw, fill=fig-fill},
+  mark area/.style={fill=fig-mark},
+  hidden/.style={draw=black!65, line width=.45pt, dash pattern=on 1.6pt off 1.3pt, line cap=butt},
+  helper/.style={hidden},
+  qa/.style={draw=q-a, line width=.9pt}, qb/.style={draw=q-b, line width=.9pt},
+  qc/.style={draw=q-c, line width=.9pt}, qd/.style={draw=q-d, line width=.9pt},
+  qh/.style={draw=q-h, line width=.8pt}, qr/.style={draw=q-r, line width=.8pt},
+  qR/.style={draw=q-R, line width=.8pt}, qg/.style={draw=q-g, line width=.8pt},
+  dashes/.style={dash pattern=on 1.8pt off 1.3pt, line cap=butt},
+  size/.style={line width=.5pt, {Stealth[length=2.6pt]}-{Stealth[length=2.6pt]}},
+  ang/.style={draw=q-t, fill=q-t!25, line width=.5pt, angle radius=7pt},
+  right mark/.style={draw=black!75, line width=.4pt, angle radius=3.6pt},
+  % Orthographic camera: #1 = azimuth, #2 = elevation.
+  camera/.style 2 args={
+    x={({-sin(#1)*1cm},{-cos(#1)*sin(#2)*1cm})},
+    y={({cos(#1)*1cm},{-sin(#1)*sin(#2)*1cm})},
+    z={(0cm,{cos(#2)*1cm})}},
+}
+\newcommand{\Point}[2][black]{\fill[#1] (#2) circle[radius=.9pt];}
+
+% \card{Title}{figures/<name>.tex}{text left of the figure}{full-width text below}
+% The text takes whatever width the figure leaves.
+\newcommand{\CardText}{\fontsize{8}{10.4}\selectfont\raggedright\hyphenpenalty=10000
+  \lineskiplimit=1.3pt \lineskip=1.3pt }
+\newsavebox{\CardFigure}
+\newlength{\CardGap}\setlength{\CardGap}{2.4pt}
+\newif\ifFirstCard
+\DeclareMathSizes{8.6}{8.6}{6}{5}
+\newcommand{\CardTitle}[1]{{\fontsize{8.6}{10.4}\selectfont\bfseries\color{heading}#1}}
+\newcommand{\CardRule}{% thin line between two cards
+  \par
+  \ifFirstCard\global\FirstCardfalse\else
+    \vskip\CardGap{\color{black!30}\hrule height .4pt}\vskip\CardGap\fi}
+\newcommand{\card}[4]{%
+  \CardRule
+  \vbox{%
+    \CardText
+    \sbox{\CardFigure}{\input{figures/#2}}%
+    \hbox to\linewidth{%
+      \parbox[c]{\dimexpr\linewidth-\wd\CardFigure-3pt\relax}{\CardText\CardTitle{#1}\\#3}%
+      \hfil\usebox{\CardFigure}}%
+    \if\relax\detokenize{#4}\relax\else\vskip1pt #4\par\fi}}
+
+% \widecard{full-width content}, and \third{Title}{figure}{text} for three figures in a row.
+\newcommand{\widecard}[1]{\CardRule\vbox{\CardText #1\par}}
+\newcommand{\third}[3]{\parbox[t]{.333\linewidth}{\centering
+  \CardTitle{#1}\\[1pt]\input{figures/#2}\\[1pt]#3}}

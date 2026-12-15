@@ -1,0 +1,19 @@
+\begin{tikzpicture}[figure]
+  % Sphere seen from 15 degrees above, cut by the plane z = r-h.
+  \def\r{.8} \def\e{15} \def\z{.32}
+  \pgfmathsetmacro\A{sqrt(\r*\r-\z*\z)} \pgfmathsetmacro\B{\A*sin(\e)} \pgfmathsetmacro\y{\z*cos(\e)}
+  \pgfmathsetmacro\p{asin(\z/(\r*cos(\e)))}                    % outline leaves the cut here
+  \pgfmathsetmacro\t{asin((\r*sin(\p)-\y)/\B)}                 % same point on the cut ellipse
+  \draw[body] (0,0) circle[radius=\r];
+  \fill[fig-mark] (\p:\r) arc[start angle=\p,end angle=180-\p,radius=\r]
+    arc[start angle=180-\t,end angle=360+\t,x radius=\A,y radius=\B] --cycle;
+  \draw (0,0) circle[radius=\r];
+  \draw (180-\p:\r) arc[start angle=180-\t,end angle=360+\t,x radius=\A,y radius=\B];
+  \draw[hidden] (\p:\r) arc[start angle=\t,end angle=180-\t,x radius=\A,y radius=\B];
+  \coordinate (O) at (0,0); \coordinate (M) at (0,\y); \coordinate (N) at (0,{\r*cos(\e)}); \coordinate (E) at (\A,\y);
+  \draw[qh] (M)--(N) node[pos=.72,left]{$\Qh$};
+  \draw[qa] (M)--(E) node[pos=.4,above,inner sep=.9pt]{$\Qa$};
+  \draw[helper] (O)--(M);
+  \draw[qr] (O)--(E) node[pos=.5,below right,inner sep=1.6pt]{$\Qr$};
+  \Point{O} \Point{M}
+\end{tikzpicture}%

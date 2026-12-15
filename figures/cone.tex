@@ -1,0 +1,12 @@
+\begin{tikzpicture}[figure]
+  \def\r{.78} \def\b{.22} \def\h{1.2}
+  \pgfmathsetmacro\t{asin(\b/\h)}   % the outline touches the base ellipse here
+  \coordinate (T) at (0,\h); \coordinate (L) at ({-\r*cos(\t)},{\b*sin(\t)}); \coordinate (E) at ({\r*cos(\t)},{\b*sin(\t)});
+  \draw[body] (T)--(L) arc[start angle=180-\t,end angle=360+\t,x radius=\r,y radius=\b]--cycle;
+  \draw[hidden] (E) arc[start angle=\t,end angle=180-\t,x radius=\r,y radius=\b];
+  \draw[qc] (T)--(E) node[midway,above right]{$\Ql$};
+  \draw[qh,dashes] (0,0)--(T) node[pos=.4,left]{$\Qh$};
+  \draw[qr,dashes] (0,0)--(\r,0) node[pos=.42,below,inner sep=1.1pt]{$\Qr$};
+  \coordinate (O) at (0,0); \coordinate (X) at (\r,0); \pic[right mark] {right angle=X--O--T};
+  \Point{0,0}
+\end{tikzpicture}%

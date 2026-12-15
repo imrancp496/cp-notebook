@@ -1,0 +1,16 @@
+\begin{tikzpicture}[figure]
+  % Both ellipses have the same shape, so the outline meets them at the same parameter t.
+  \def\R{.88} \def\r{.56} \def\k{.29} \def\h{1.05}
+  \pgfmathsetmacro\t{asin(\k*\R/(\h*\R/(\R-\r)))}
+  \coordinate (L) at ({-\R*cos(\t)},{\k*\R*sin(\t)}); \coordinate (E) at ({\R*cos(\t)},{\k*\R*sin(\t)});
+  \coordinate (l) at ({-\r*cos(\t)},{\h+\k*\r*sin(\t)}); \coordinate (e) at ({\r*cos(\t)},{\h+\k*\r*sin(\t)});
+  \fill[fig-fill] (l)--(L) arc[start angle=180-\t,end angle=360+\t,x radius=\R,y radius=\k*\R]--(e)--cycle;
+  \draw[body,fill=fig-fill!55!white] (0,\h) ellipse[x radius=\r,y radius=\k*\r];
+  \draw (l)--(L) arc[start angle=180-\t,end angle=360+\t,x radius=\R,y radius=\k*\R];
+  \draw[hidden] (E) arc[start angle=\t,end angle=180-\t,x radius=\R,y radius=\k*\R];
+  \draw[qc] (e)--(E) node[midway,right]{$\Ql$};
+  \draw[qh,dashes] (0,0)--(0,\h) node[midway,left]{$\Qh$};
+  \draw[qr] (0,\h)--(\r,\h) node[pos=.3,above,inner sep=.8pt]{$\Qr$};
+  \draw[qR,dashes] (0,0)--(\R,0) node[pos=.45,below,inner sep=1pt]{$\QR$};
+  \Point{0,0} \Point{0,\h}
+\end{tikzpicture}%

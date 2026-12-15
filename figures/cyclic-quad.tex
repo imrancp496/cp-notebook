@@ -1,0 +1,14 @@
+\begin{tikzpicture}[figure]
+  \def\R{.93}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (205:\R); \coordinate (B) at (325:\R); \coordinate (C) at (40:\R); \coordinate (D) at (125:\R);
+  \draw[qR] (O) circle[radius=\R];
+  \fill[fig-fill] (A)--(B)--(C)--(D)--cycle;
+  \pic[ang] {angle=B--A--D}; \pic[ang] {angle=D--C--B};
+  \draw[qg,dashes] (A)--(C) node[pos=.7,below right,inner sep=.4pt]{$\Qg{d_1}$}; \draw[qg,dashes] (B)--(D) node[pos=.36,below left,inner sep=.8pt]{$\Qg{d_2}$};
+  \draw[qa] (A)--(B) node[pos=.36,above]{$\Qa$};
+  \draw[qb] (B)--(C) node[pos=.35,left]{$\Qb$};
+  \draw[qc] (C)--(D) node[pos=.55,below]{$\Qc$};
+  \draw[qd] (D)--(A) node[midway,right,inner sep=1.6pt]{$\Qd$};
+  \node[left] at (A) {$\Qt{\alpha}$}; \node[right] at (C) {$\Qt{\gamma}$};
+\end{tikzpicture}%

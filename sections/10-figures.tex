@@ -1,0 +1,178 @@
+% One page, four columns. Each diagram is drawn by the file of the same name in figures/.
+% Same letter, same colour: see the list in config/figures.tex.
+\section{Geometry Figures}
+\FirstCardtrue
+\subsection{Triangles}
+\card{Triangle}{triangle}{%
+  $s=\frac{\Qa+\Qb+\Qc}2$, \ $\mathcolor{q-h}{h_a}=\Qb\sin\Qt C$\\
+  $\Delta=\frac12\Qa\mathcolor{q-h}{h_a}=\frac12\Qa\Qb\sin\Qt C$\\
+  $BH=\frac{\Qa^2+\Qc^2-\Qb^2}{2\Qa}$\\
+  $\Qc^2=\Qa^2+\Qb^2-2\Qa\Qb\cos\Qt C$}{%
+  $\Delta=\sqrt{s(s-\Qa)(s-\Qb)(s-\Qc)}$ \ (Heron)}
+\card{Circumcircle, Incircle}{triangle-circles}{%
+  $\frac{\Qa}{\sin\Qt A}=\frac{\Qb}{\sin\Qt B}=\frac{\Qc}{\sin\Qt C}=2\QR$\\
+  $\QR=\frac{\Qa\Qb\Qc}{4\Delta}$, \ $\Qr=\frac{\Delta}{s}$\\
+  $\tan\frac{\Qt A}2=\frac{\Qr}{s-\Qa}$\\
+  $OI^2=\QR^2-2\QR\Qr$}{%
+  Tangent length from $A$: $s-\Qa$. \ Exradius $\frac{\Delta}{s-\Qa}$}
+\card{Medians, Centroid}{median}{%
+  $\Qg{m_a}=\frac12\sqrt{2\Qb^2+2\Qc^2-\Qa^2}$\\
+  $G=\frac{A+B+C}3$\\
+  $AG:GD=2:1$\\
+  The 6 small triangles\\ have equal area}{}
+\card{Angle Bisector}{bisector}{%
+  $\frac mn=\frac{\Qc}{\Qb}$, \ $m=\frac{\Qa\Qc}{\Qb+\Qc}$\\
+  $\Qg g=\frac{2}{\Qb+\Qc}\sqrt{\Qb\Qc\,s(s-\Qa)}$\\
+  $\Qg g^2=\Qb\Qc-mn$}{%
+  Stewart, any $AD=x$: $\Qb^2m+\Qc^2n=\Qa(x^2+mn)$}
+\card{Right Triangle}{right-triangle}{%
+  $\Qc^2=\Qa^2+\Qb^2$, \ $\QR=\frac{\Qc}2$\\
+  $\Qh=\frac{\Qa\Qb}{\Qc}$, \ $\Qh^2=pq$\\
+  $p=\frac{\Qb^2}{\Qc}$, \ $q=\frac{\Qa^2}{\Qc}$\\
+  $\Qr=\frac{\Qa+\Qb-\Qc}2$}{}
+\card{Equilateral Triangle}{equilateral}{%
+  Area $=\frac{\sqrt3}4\Qa^2$\\
+  $\Qh=\frac{\sqrt3}2\Qa=\QR+\Qr$\\
+  $\QR=\frac{\sqrt3}3\Qa$, \ $\Qr=\frac{\sqrt3}6\Qa$\\
+  $\QR=2\Qr$, centres coincide}{}
+\card{Centres, Euler Line}{euler-line}{%
+  $\mathcolor{q-R}O$ circumcentre\\ $\Qg G$ centroid\\ $\mathcolor{q-h}H$ orthocentre\\
+  $OG:GH=1:2$\\ $H=A+B+C-2O$}{%
+  Centre $=\frac{xA+yB+zC}{x+y+z}$ with weights $x:y:z$\\
+  Incentre $\Qa:\Qb:\Qc$, \ excentre $-\Qa:\Qb:\Qc$\\
+  $O$ \ $\sin2\Qt A:\sin2\Qt B:\sin2\Qt C$\\
+  $H$ \ $\tan\Qt A:\tan\Qt B:\tan\Qt C$}
+
+\columnbreak
+\FirstCardtrue
+\subsection{Quadrilaterals}
+\card{Parallelogram}{parallelogram}{%
+  Area $=\Qb\Qh=\Qa\Qb\sin\Qt\alpha$\\
+  \phantom{Area }$=\frac12\Qg{d_1}\Qg{d_2}\sin\Qt\theta$\\
+  $\Qh=\Qa\sin\Qt\alpha$, \ $\Qt\alpha+\Qt\beta=\pi$}{%
+  $\Qg{d_1}^2+\Qg{d_2}^2=2(\Qa^2+\Qb^2)$, \ perimeter $2(\Qa+\Qb)$}
+\card{Rhombus}{rhombus}{%
+  Area $=\frac12\Qg{d_1}\Qg{d_2}=\Qa\Qh$\\
+  \phantom{Area }$=\Qa^2\sin\Qt\alpha$\\
+  $\Qg{d_1}^2+\Qg{d_2}^2=4\Qa^2$\\
+  Inradius $=\Qh/2$}{}
+\card{Trapezoid}{trapezoid}{%
+  $\Qa\parallel\Qb\parallel\Qg m$, \ $\Qg m=\frac{\Qa+\Qb}2$\\
+  Area $=\frac{\Qa+\Qb}2\Qh=\Qg m\Qh$}{}
+\card{Kite}{kite}{%
+  Area $=\frac12\Qg{d_1}\Qg{d_2}$\\
+  \phantom{Area }$=\Qa\Qb\sin\Qt\theta$\\
+  $\Qg{d_1}\perp\Qg{d_2}$}{}
+\card{Any Quadrilateral}{convex-quad}{%
+  Convex, $\Qg{d_1},\Qg{d_2}$ diagonals:\\
+  Area $=\frac12\Qg{d_1}\Qg{d_2}\sin\Qt\theta$}{}
+\card{Cyclic Quadrilateral}{cyclic-quad}{%
+  $s=\frac{\Qa+\Qb+\Qc+\Qd}2$, \ $\Qt\alpha+\Qt\gamma=\pi$\\
+  $\Qg{d_1}\Qg{d_2}=\Qa\Qc+\Qb\Qd$\\
+  Area $K=$ {\fontsize{7}{8}\selectfont$\sqrt{(s{-}\Qa)(s{-}\Qb)(s{-}\Qc)(s{-}\Qd)}$}}{%
+  $\QR=\frac1{4K}\sqrt{(\Qa\Qb+\Qc\Qd)(\Qa\Qc+\Qb\Qd)(\Qa\Qd+\Qb\Qc)}$}
+
+\FirstCardtrue
+\subsection{Polygons}
+\card{Regular $N$-gon}{n-gon}{%
+  $\Qt\theta=\frac{2\pi}N$, \ $\Qt\varphi=\pi-\frac{2\pi}N$\\
+  $\Qa=2\QR\sin\frac\pi N$\\
+  $\QR=\frac{\Qa}{2\sin(\pi/N)}$\\
+  $\Qr=\frac{\Qa}{2\tan(\pi/N)}$\\
+  $\phantom{\Qr}=\QR\cos\frac\pi N$}{%
+  Area $=\frac12N\Qa\Qr=\frac{N\Qa^2}{4\tan(\pi/N)}=\frac12N\QR^2\sin\frac{2\pi}N$\\
+  $N$ odd: \ $\Qh=\QR+\Qr$, \ $\Qg w=2\QR\cos\frac\pi{2N}$\\
+  $N$ even: $\Qh=2\Qr$, \ $\Qg w=2\Qr$ if $4\mid N$, else $2\QR$}
+\widecard{\hbox to\linewidth{%
+  \third{Pentagon}{pentagon}{Area $1.7205\Qa^2$\\$\QR=0.8507\Qa$\\$\Qr=0.6882\Qa$\\$\Qg d=1.6180\Qa$}%
+  \third{Hexagon}{hexagon}{Area $\frac{3\sqrt3}2\Qa^2$\\$\QR=\Qa$\\$\Qr=\frac{\sqrt3}2\Qa$\\$\Qg d=\sqrt3\,\Qa$}%
+  \third{Octagon}{octagon}{Area $2(1{+}\sqrt2)\Qa^2$\\$\QR=1.3066\Qa$\\$\Qr=1.2071\Qa$}}}
+
+\columnbreak
+\FirstCardtrue
+\subsection{Circles}
+\card{Circle, Arc, Chord}{circle}{%
+  Area $\pi\Qr^2$, \ perimeter $2\pi\Qr$\\
+  Arc $\Qa=\Qr\Qt\theta$ \ (radians)\\
+  Chord $\Qb=2\Qr\sin\frac{\Qt\theta}2$\\
+  $\Qh=\Qr\,(1-\cos\frac{\Qt\theta}2)$\\
+  $\Qr=\frac{\Qb^2}{8\Qh}+\frac{\Qh}2$}{}
+\widecard{\CardTitle{Sector, Segment}\par
+  \centerline{\input{figures/segment-parts}}\vskip2pt
+\hbox to\linewidth{\hfil$\frac{\Qr^2}2(\Qt\theta-\sin\Qt\theta)$\hfil$=$\hfil$\frac12\Qr^2\Qt\theta$\hfil$-$\hfil$\frac12\Qr^2\sin\Qt\theta$\hfil}
+Degrees: segment $=\frac{\Qr^2}2\big(\frac{\pi\Qt{\theta^\circ}}{180^\circ}-\sin\Qt{\theta^\circ}\big)$}
+\card{Inscribed Angle}{inscribed-angle}{%
+  $\angle AOB=2\angle APB$\\
+  Same arc, same angle $\Qt\alpha$\\
+  $\angle(AB,\Qg t)=\Qt\alpha$, \ $\Qg t$ tangent\\
+  $AB$ diameter: $\Qt\alpha=\frac\pi2$}{}
+\card{Power of a Point}{power}{%
+  $PA\cdot PB=PC\cdot PD$\\
+  $=\Qg t^2=\Qd^2-\Qr^2$\\
+  $P$ inside the circle: $\Qr^2-\Qd^2$}{}
+\card{Two Circles, Distance $d$}{two-circles}{%
+  $x=\frac{\Qd^2+\QR^2-\Qr^2}{2\Qd}$\\
+  $\Qh=\sqrt{\QR^2-x^2}$\\
+  $\cos\frac{\Qt\alpha}2=\frac x{\QR}$, \ $\cos\frac{\Qt\beta}2=\frac{\Qd-x}{\Qr}$}{%
+  Common area $=\frac{\QR^2}2(\Qt\alpha-\sin\Qt\alpha)+\frac{\Qr^2}2(\Qt\beta-\sin\Qt\beta)$}
+\card{Common Tangents}{common-tangents}{%
+  $\Qa=\sqrt{\Qd^2-(\QR-\Qr)^2}$\\
+  $\Qb=\sqrt{\Qd^2-(\QR+\Qr)^2}$}{}
+\card{Ellipse}{ellipse}{%
+  Area $=\pi\Qa\Qb$\\
+  $\Qc=\sqrt{\Qa^2-\Qb^2}$, \ $e=\frac{\Qc}{\Qa}$\\
+  $PF_1+PF_2=2\Qa$}{%
+  Perimeter $\approx\pi\big(3(\Qa+\Qb)-\sqrt{(3\Qa+\Qb)(\Qa+3\Qb)}\big)$}
+
+\FirstCardtrue
+\subsection{Coordinates}
+\card{Simple Polygon}{lattice}{%
+  Area $=\frac12\left|\sum(x_iy_{i+1}-x_{i+1}y_i)\right|$\\
+  Pick: Area $=\mathcolor{q-b}{I}+\frac{\mathcolor{q-r}{B}}2-1$\\
+  $\mathcolor{q-b}{I}$ inside, $\mathcolor{q-r}{B}$ on border}{%
+  $P$ to line $AB$: \ $\frac{|(B-A)\times(P-A)|}{|B-A|}$\\
+  Tetrahedron $V=\frac16\left|(B-A)\cdot\big((C-A)\times(D-A)\big)\right|$}
+
+\columnbreak
+\FirstCardtrue
+\subsection{Solids}
+\card{Sphere}{sphere}{%
+  Volume $V=\frac43\pi\Qr^3$\\
+  Surface $S=4\pi\Qr^2$\\
+  Ellipsoid $V=\frac43\pi\Qa\Qb\Qc$}{}
+\card{Spherical Cap}{cap}{%
+  $V=\frac{\pi\Qh^2}3(3\Qr-\Qh)$\\
+  Curved $S=2\pi\Qr\Qh$\\
+  $\Qa^2=\Qh(2\Qr-\Qh)$}{}
+\card{Cylinder}{cylinder}{%
+  $V=\pi\Qr^2\Qh$\\
+  $S=2\pi\Qr\Qh+2\pi\Qr^2$}{}
+\card{Cone}{cone}{%
+  $V=\frac13\pi\Qr^2\Qh$, \ $\Ql=\sqrt{\Qr^2+\Qh^2}$\\
+  $S=\pi\Qr\Ql+\pi\Qr^2$\\
+  Unrolled angle $2\pi\Qr/\Ql$}{}
+\card{Frustum of Cone}{frustum}{%
+  $V=\frac{\pi\Qh}3(\Qr^2+\Qr\QR+\QR^2)$\\
+  $\Ql=\sqrt{(\QR-\Qr)^2+\Qh^2}$\\
+  $S=\pi\Ql(\QR+\Qr)+\pi\Qr^2+\pi\QR^2$}{}
+\card{General Cone, Pyramid}{general-cone}{%
+  Base area $B$: \ $V=\frac13B\Qh$\\
+  Prism, cylinder: $V=B\Qh$}{}
+\card{Square Pyramid}{square-pyramid}{%
+  $V=\frac13\Qa^2\Qh$, \ $\Ql=\frac12\sqrt{\Qa^2+4\Qh^2}$\\
+  $S=\Qa^2+2\Qa\Ql$}{}
+\card{Regular Tetrahedron}{tetrahedron}{%
+  $V=\frac{\sqrt2}{12}\Qa^3$, \ $S=\sqrt3\,\Qa^2$\\
+  $\Qh=\sqrt{\frac23}\,\Qa$\\
+  $\QR=\frac{\sqrt6}4\Qa$, \ $\Qr=\frac{\QR}3$}{}
+\card{Torus}{torus}{%
+  $V=2\pi^2\QR\Qr^2$\\
+  $S=4\pi^2\QR\Qr$}{}
+\card{Cuboid}{cuboid}{%
+  $V=\Qa\Qb\Qc$\\
+  $S=2(\Qa\Qb+\Qb\Qc+\Qc\Qa)$\\
+  $\Qg d=\sqrt{\Qa^2+\Qb^2+\Qc^2}$}{}
+\widecard{\CardTitle{Regular Solids, Polyhedra}\\
+  $V/\Qa^3$: cube $1$, octahedron $\frac{\sqrt2}3$,\\
+  dodecahedron $7.6631$, icosahedron $2.1817$\\
+  Euler: vertices $-$ edges $+$ faces $=2$}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[figure]
+  % Arc AB is 110 degrees, so the angle at P is 55 and the angle at O is 110.
+  \def\r{.85}
+  \coordinate (O) at (0,0); \coordinate (A) at (215:\r); \coordinate (B) at (325:\r); \coordinate (P) at (105:\r);
+  \coordinate (T) at ($(B)+(235:.62)$); \coordinate (U) at ($(B)+(55:.62)$);
+  \draw[body] (O) circle[radius=\r];
+  \pic[ang] {angle=A--P--B}; \pic[ang,angle radius=5.5pt] {angle=A--O--B}; \pic[ang,angle radius=9pt] {angle=A--B--T};
+  \draw[qa] (A)--(P)--(B); \draw[qr] (A)--(O)--(B); \draw[qb] (A)--(B);
+  \draw[qg] (T)--(U) node[right]{$\Qg{t}$};
+  \Point{O}
+  \node at ($(P)+(-82:.4)$) {$\Qt{\alpha}$}; \node at ($(O)+(-90:.34)$) {$\Qt{2\alpha}$};
+  \node at ($(B)+(207:.45)$) {$\Qt{\alpha}$};
+  \node[left] at (A) {$A$}; \node[right,inner sep=2pt] at (B) {$B$}; \node[above] at (P) {$P$}; \node[above,inner sep=1.6pt] at (O) {$O$};
+\end{tikzpicture}%

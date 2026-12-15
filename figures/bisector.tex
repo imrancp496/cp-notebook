@@ -1,0 +1,19 @@
+\begin{tikzpicture}[figure]
+  \coordinate (B) at (0,0); \coordinate (C) at (2.5,0); \coordinate (A) at (.7,1.4);
+  % D divides BC in the ratio c : b.
+  \pgfmathsetmacro\c{veclen(.7,1.4)} \pgfmathsetmacro\b{veclen(1.8,1.4)}
+  \pgfmathsetmacro\k{\c/(\b+\c)}
+  \coordinate (D) at ($(B)!\k!(C)$);
+  \fill[fig-fill] (A)--(B)--(C)--cycle;
+  \pic[ang,angle radius=7pt] {angle=B--A--D};
+  \pic[ang,angle radius=9pt] {angle=D--A--C};
+  \draw[qg] (A)--(D) node[pos=.68,right]{$\Qg{g}$};
+  \draw[qa] (B)--(D) node[midway,below]{$m$};
+  \draw[qa] (D)--(C) node[midway,below]{$n$};
+  \draw[qb] (C)--(A) node[midway,above right]{$\Qb$};
+  \draw[qc] (A)--(B) node[midway,above left]{$\Qc$};
+  \node[font=\tiny] at ($(A)+(-96:.46)$) {$\Qt{\frac A2}$};
+  \node[font=\tiny] at ($(A)+(-56:.55)$) {$\Qt{\frac A2}$};
+  \Point{D}
+  \node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$}; \node[below] at (D) {$D$};
+\end{tikzpicture}%

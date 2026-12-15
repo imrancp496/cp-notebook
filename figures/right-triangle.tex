@@ -1,0 +1,15 @@
+\begin{tikzpicture}[figure]
+  % C lies on the circle whose diameter is the hypotenuse.
+  \coordinate (A) at (0,0); \coordinate (B) at (2.5,0); \coordinate (C) at ($(1.25,0)+(112:1.25)$);
+  \coordinate (H) at (C |- A);
+  \fill[fig-fill] (A)--(B)--(C)--cycle;
+  \draw[helper,q-R] (B) arc[start angle=0,end angle=180,radius=1.25];
+  \pic[right mark] {right angle=A--C--B}; \pic[right mark] {right angle=B--H--C};
+  \draw[qh,dashes] (C)--(H) node[pos=.55,right]{$\Qh$};
+  \draw[qa] (B)--(C) node[midway,below left,inner sep=.6pt]{$\Qa$};
+  \draw[qb] (C)--(A) node[pos=.6,right,inner sep=2pt]{$\Qb$};
+  \draw[qc] (A)--(B) node[pos=.72,above]{$\Qc$};
+  \draw[size] (0,-.1)--(H |- 0,-.1) node[midway,below]{$p$};
+  \draw[size] (H |- 0,-.1)--(2.5,-.1) node[midway,below]{$q$};
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$};
+\end{tikzpicture}%

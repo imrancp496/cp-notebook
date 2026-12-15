@@ -1,0 +1,13 @@
+\begin{tikzpicture}[figure]
+  \def\r{1}
+  \coordinate (O) at (0,0); \coordinate (A) at (35:\r); \coordinate (B) at (145:\r);
+  \coordinate (M) at ($(A)!.5!(B)$);
+  \draw[body] (O) circle[radius=\r];
+  \fill[fig-mark] (A) arc[start angle=35,end angle=145,radius=\r]--cycle;
+  \pic[ang] {angle=A--O--B};
+  \draw[qr] (O)--(A) node[midway,below right,inner sep=.5pt]{$\Qr$}; \draw[qr] (O)--(B) node[midway,below left,inner sep=.5pt]{$\Qr$};
+  \draw[qb] (A)--(B) node[pos=.26,below]{$\Qb$};
+  \draw[qa] (A) arc[start angle=35,end angle=145,radius=\r] node[pos=.3,above right,inner sep=1.2pt]{$\Qa$};
+  \draw[qh,size] (M)--(90:\r) node[midway,right]{$\Qh$};
+  \Point{O} \node[below] at (O) {$O$}; \node at (0,.4) {$\Qt{\theta}$};
+\end{tikzpicture}%

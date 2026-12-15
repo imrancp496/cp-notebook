@@ -1,0 +1,14 @@
+\begin{tikzpicture}[figure]
+  \def\R{.66} \def\r{.36} \def\d{1.65}
+  \pgfmathsetmacro\e{acos((\R-\r)/\d)} \pgfmathsetmacro\i{acos((\R+\r)/\d)}
+  \coordinate (O) at (0,0); \coordinate (Q) at (\d,0);
+  \draw[body] (O) circle[radius=\R] (Q) circle[radius=\r];
+  \draw[qa] (\e:\R)--($(Q)+(\e:\r)$) node[midway,above]{$\Qa$};
+  \draw[qb] (-\i:\R)--($(Q)-(-\i:\r)$) node[pos=.3,below right,inner sep=.6pt]{$\Qb$};
+  \draw[qd,dashes] (O)--(Q) node[pos=.24,above]{$\Qd$};
+  \draw[qR] (O)--(\e:\R) node[midway,left,inner sep=2pt]{$\QR$} (O)--(-\i:\R) node[midway,below left,inner sep=.8pt]{$\QR$};
+  \draw[qr] (Q)--+(\e:\r) node[midway,right]{$\Qr$} (Q)--($(Q)-(-\i:\r)$);
+  \coordinate (E) at (\e:\R); \coordinate (F) at ($(Q)+(\e:\r)$); \coordinate (G) at (-\i:\R); \coordinate (K) at ($(Q)-(-\i:\r)$);
+  \pic[right mark] {right angle=O--E--F}; \pic[right mark] {right angle=K--G--O};
+  \Point{O} \Point{Q}
+\end{tikzpicture}%

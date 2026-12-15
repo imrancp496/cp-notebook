@@ -1,0 +1,14 @@
+\begin{tikzpicture}[figure]
+  % Seen from 44 degrees above (sin = .7). The outline of a torus is the projected
+  % centre circle moved outwards and inwards by the tube radius.
+  \def\R{.86} \def\r{.27} \def\k{.7} \def\q{.714}
+  \def\n{sqrt((\k*cos(\t))^2+sin(\t)^2)}
+  \draw[body,even odd rule]
+    plot[domain=0:360,samples=121,variable=\t] ({\R*cos(\t)+\r*\k*cos(\t)/\n},{\R*\k*sin(\t)+\r*sin(\t)/\n})
+    plot[domain=0:360,samples=121,variable=\t] ({\R*cos(\t)-\r*\k*cos(\t)/\n},{\R*\k*sin(\t)-\r*sin(\t)/\n});
+  \draw[helper] (0,0) ellipse[x radius=\R,y radius=\k*\R];
+  \draw[line width=.4pt,fill=fig-mark] (\R,0) ellipse[x radius=\r,y radius=\q*\r];
+  \draw[qR] (0,0)--(\R,0) node[pos=.3,above,inner sep=1.2pt]{$\QR$};
+  \draw[qr] (\R,0)--(\R+\r,0) node[pos=.38,above,inner sep=.9pt]{$\Qr$};
+  \Point{0,0} \Point{\R,0}
+\end{tikzpicture}%

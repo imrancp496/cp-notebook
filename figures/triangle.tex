@@ -1,0 +1,13 @@
+\begin{tikzpicture}[figure]
+  \coordinate (B) at (0,0); \coordinate (C) at (2.5,0); \coordinate (A) at (.9,1.4);
+  \coordinate (H) at (A |- B);
+  \fill[fig-fill] (A)--(B)--(C)--cycle;
+  \pic[ang] {angle=B--A--C}; \pic[ang] {angle=C--B--A}; \pic[ang] {angle=A--C--B};
+  \pic[right mark] {right angle=C--H--A};
+  \draw[qh,dashes] (A)--(H) node[pos=.6,right]{$\mathcolor{q-h}{h_a}$};
+  \draw[qa] (B)--(C) node[midway,below]{$\Qa$};
+  \draw[qb] (C)--(A) node[midway,above right]{$\Qb$};
+  \draw[qc] (A)--(B) node[midway,above left]{$\Qc$};
+  \node[above] at (A) {$\Qt{A}$}; \node[left] at (B) {$\Qt{B}$}; \node[right] at (C) {$\Qt{C}$};
+  \node[below,yshift=-.5pt] at (H) {$H$};
+\end{tikzpicture}%

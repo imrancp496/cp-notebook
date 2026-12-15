@@ -1,0 +1,15 @@
+\begin{tikzpicture}[figure]
+  \coordinate (A) at (0,0); \coordinate (B) at (1.8,0); \coordinate (D) at (.65,1.2); \coordinate (C) at (2.45,1.2);
+  \coordinate (M) at ($(A)!.5!(C)$); \coordinate (H) at (D |- A);
+  \fill[fig-fill] (A)--(B)--(C)--(D)--cycle;
+  \pic[ang] {angle=B--A--D}; \pic[ang,angle radius=6pt] {angle=C--B--A}; \pic[ang,angle radius=5pt] {angle=C--M--D};
+  \pic[right mark] {right angle=B--H--D};
+  \draw[qh,dashes] (D)--(H) node[pos=.45,left]{$\Qh$};
+  \draw[qg] (A)--(C) node[pos=.8,above left,inner sep=.9pt]{$\Qg{d_1}$};
+  \draw[qg] (B)--(D) node[pos=.3,left]{$\Qg{d_2}$};
+  \draw[qb] (A)--(B) node[midway,below]{$\Qb$}; \draw[qb] (C)--(D);
+  \draw[qa] (A)--(D) node[midway,above left]{$\Qa$}; \draw[qa] (B)--(C);
+  \node at ($(M)+(80:.3)$) {$\Qt{\theta}$};
+  \node[below left,inner sep=.8pt] at (A) {$\Qt{\alpha}$};
+  \node[below right,inner sep=.8pt] at (B) {$\Qt{\beta}$};
+\end{tikzpicture}%

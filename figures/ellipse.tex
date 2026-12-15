@@ -1,0 +1,14 @@
+\begin{tikzpicture}[figure]
+  \def\a{1.2} \def\b{.7} \pgfmathsetmacro\c{sqrt(\a*\a-\b*\b)}
+  \coordinate (O) at (0,0); \coordinate (F) at (-\c,0); \coordinate (G) at (\c,0);
+  \coordinate (Z) at (0,-\b);
+  \coordinate (P) at ({\a*cos(62)},{\b*sin(62)});
+  \draw[body] (O) ellipse[x radius=\a,y radius=\b];
+  \draw[qd,dashes] (F)--(P)--(G);
+  \draw[qc] (F)--(O) node[pos=.5,above]{$\Qc$};
+  \draw[qa] (O)--(\a,0) node[pos=.4,above]{$\Qa$};
+  \draw[qb] (O)--(0,-\b) node[pos=.6,left]{$\Qb$};
+  \pic[right mark] {right angle=F--O--Z};
+  \Point{F} \Point{G} \Point{P} \Point{O}
+  \node[below right,inner sep=1.6pt] at ($(F)+(-.08,0)$) {$F_1$}; \node[below left,inner sep=1.6pt] at ($(G)+(.08,0)$) {$F_2$}; \node[above right] at (P) {$P$};
+\end{tikzpicture}%

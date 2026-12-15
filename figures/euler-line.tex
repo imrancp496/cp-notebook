@@ -1,0 +1,17 @@
+\begin{tikzpicture}[figure]
+  % Vertices at 120, 190 and 350 degrees: an acute triangle (80, 65, 35).
+  % With O at the origin, H = A+B+C and G = H/3.
+  \def\R{1}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (120:\R); \coordinate (B) at (190:\R); \coordinate (C) at (350:\R);
+  \coordinate (H) at ($(120:\R)+(190:\R)+(350:\R)$); \coordinate (G) at ($(O)!1/3!(H)$);
+  \draw[helper,q-R] (O) circle[radius=\R];
+  \draw[body] (A)--(B)--(C)--cycle;
+  \draw[helper,q-h] (A)--($(B)!(A)!(C)$) (B)--($(C)!(B)!(A)$) (C)--($(A)!(C)!(B)$);
+  \draw[qg] ($(H)!-.35!(O)$)--($(O)!-.5!(H)$);
+  \Point[q-R]{O} \Point[q-g]{G} \Point[q-h]{H}
+  \node[right,inner sep=2pt] at (O) {$\mathcolor{q-R}{O}$};
+  \node[below left,inner sep=.9pt] at (G) {$\Qg{G}$};
+  \node at ($(H)+(14:.24)$) {$\mathcolor{q-h}{H}$};
+  \node[above left] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$};
+\end{tikzpicture}%

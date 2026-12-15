@@ -1,0 +1,12 @@
+\begin{tikzpicture}[figure,camera={0}{17}]
+  % Regular: base circumradius s/sqrt(3), height s*sqrt(2/3). Only edge QV is hidden.
+  \def\s{1.6} \pgfmathsetmacro\q{\s/sqrt(3)} \pgfmathsetmacro\h{\s*sqrt(2/3)}
+  \foreach \n/\w in {P/-20,Q/100,V/220} \coordinate (\n) at ({\q*cos(\w)},{\q*sin(\w)},0);
+  \coordinate (T) at (0,0,\h); \coordinate (O) at (0,0,0);
+  \fill[fig-fill] (T)--(V)--(P)--(Q)--cycle;
+  \draw[hidden] (V)--(Q);
+  \draw[qh,dashes] (O)--(T) node[pos=.4,right]{$\Qh$};
+  \draw[qa] (T)--(Q) node[midway,above right]{$\Qa$};
+  \draw[qa] (T)--(P) (T)--(V) (V)--(P) (P)--(Q) node[midway,below]{$\Qa$};
+  \Point{O}
+\end{tikzpicture}%

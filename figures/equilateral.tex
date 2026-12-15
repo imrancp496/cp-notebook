@@ -1,0 +1,19 @@
+\begin{tikzpicture}[figure]
+  \def\R{1}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (210:\R); \coordinate (B) at (330:\R); \coordinate (C) at (90:\R);
+  \coordinate (D) at ($(A)!.5!(B)$);
+  \draw[qR] (O) circle[radius=\R];
+  \fill[fig-fill] (A)--(B)--(C)--cycle;
+  \draw[qr,fill=q-r!8] (O) circle[radius=\R/2];
+  \pic[ang] {angle=B--A--C}; \pic[ang] {angle=C--B--A}; \pic[ang] {angle=A--C--B};
+  \pic[right mark] {right angle=B--D--C};
+  \draw[qh,dashes] (C)--(D) node[pos=.46,right]{$\Qh$};
+  \draw[qr] (O)--(150:\R/2) node[midway,above right,inner sep=.2pt]{$\Qr$};
+  \draw[qR] (O)--(A) node[pos=.4,below right,inner sep=.5pt]{$\QR$};
+  \draw[qa] (A)--(B) node[pos=.25,below]{$\Qa/2$} node[pos=.75,below]{$\Qa/2$};
+  \draw[qa] (B)--(C) node[pos=.35,right,inner sep=2pt]{$\Qa$};
+  \draw[qa] (C)--(A) node[pos=.65,left,inner sep=2pt]{$\Qa$};
+  \Point{O}
+  \node[below right] at (B) {$\Qt{60^\circ}$};
+\end{tikzpicture}%

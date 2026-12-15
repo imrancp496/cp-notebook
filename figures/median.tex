@@ -1,0 +1,14 @@
+\begin{tikzpicture}[figure]
+  \coordinate (B) at (0,0); \coordinate (C) at (2.5,0); \coordinate (A) at (.8,1.35);
+  \coordinate (D) at ($(B)!.5!(C)$); \coordinate (E) at ($(C)!.5!(A)$); \coordinate (F) at ($(A)!.5!(B)$);
+  \coordinate (G) at ($(A)!2/3!(D)$);
+  \fill[fig-fill] (A)--(B)--(C)--cycle;
+  \draw[helper] (B)--(E) (C)--(F);
+  \draw[qg] (A)--(D) node[pos=.42,right]{$\Qg{m_a}$};
+  \draw[qa] (B)--(C) node[pos=.25,below]{$\Qa/2$} node[pos=.75,below]{$\Qa/2$};
+  \draw[qb] (C)--(A) node[midway,above right]{$\Qb$};
+  \draw[qc] (A)--(B) node[midway,above left]{$\Qc$};
+  \Point[q-g]{G} \Point{D} \Point{E} \Point{F}
+  \node at ($(G)+(-37:.38)$) {$G$};
+  \node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$}; \node[below] at (D) {$D$};
+\end{tikzpicture}%

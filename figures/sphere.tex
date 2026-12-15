@@ -1,0 +1,12 @@
+\begin{tikzpicture}[figure]
+  \def\r{.74}
+  \draw[body] (0,0) circle[radius=\r];
+  \draw[hidden] (\r,0) arc[start angle=0,end angle=180,x radius=\r,y radius=.342*\r];
+  \draw (-\r,0) arc[start angle=180,end angle=360,x radius=\r,y radius=.342*\r];
+  % Meridian turned 60 degrees from the viewer, seen from 20 degrees above.
+  \def\X{\r*cos(\t)*sin(60)} \def\Y{\r*(sin(\t)*cos(20)-cos(\t)*cos(60)*sin(20))}
+  \draw plot[domain=-53.95:126.05,samples=60,variable=\t] ({\X},{\Y});
+  \draw[hidden] plot[domain=126.05:306.05,samples=60,variable=\t] ({\X},{\Y});
+  \draw[qr] (0,0)--(\r,0) node[pos=.42,below]{$\Qr$};
+  \Point{0,0}
+\end{tikzpicture}%
