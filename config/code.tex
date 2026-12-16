@@ -77,8 +77,9 @@
 % \code[note={...}, time={...}, memory={...}]{Title}{path inside codes/}
 % Adds a numbered subsection and prints the file. tools/highlight.py colours the
 % file before each build; the language follows from the file extension.
-% The three options are ordinary LaTeX text. Each is printed between the title and
-% the code only when it is given, with a thin line below it; without any, the code follows the title directly.
+% The three options are ordinary LaTeX text. The ones given are printed together in
+% one block between the title and the code, with a thin line below it; without any,
+% the code follows the title directly.
 \ExplSyntaxOn
 \keys_define:nn { notebook / code } {
   note   .tl_set:N = \CodeNote,   note   .value_required:n = true,
@@ -90,17 +91,23 @@
   \tl_clear:N \CodeNote \tl_clear:N \CodeTime \tl_clear:N \CodeMemory
   \keys_set:nn { notebook / code } {#1}
   \subsection{#2}
-  \tl_if_empty:NF \CodeNote { \CodeInfo{ \textbf{Note:}~\CodeNote } }
-  \bool_lazy_and:nnF { \tl_if_empty_p:N \CodeTime } { \tl_if_empty_p:N \CodeMemory }
-    { \CodeInfo{
-        \tl_if_empty:NF \CodeTime { \mbox{\textbf{Time:}}~\CodeTime }
-        \bool_lazy_or:nnF { \tl_if_empty_p:N \CodeTime } { \tl_if_empty_p:N \CodeMemory }
-          { \hspace{1.2em} }
-        \tl_if_empty:NF \CodeMemory { \mbox{\textbf{Memory:}}~\CodeMemory } } }
+  % All given parts in one block, 1.2em apart. Time and memory stay together
+  % on one line: after a long note they go to the next line.
+  \seq_clear:N \l_tmpa_seq
+  \seq_clear:N \l_tmpb_seq
+  \tl_if_empty:NF \CodeTime   { \seq_put_right:Nn \l_tmpb_seq { \InfoLabel{Time:}~\CodeTime } }
+  \tl_if_empty:NF \CodeMemory { \seq_put_right:Nn \l_tmpb_seq { \InfoLabel{Memory:}~\CodeMemory } }
+  \tl_if_empty:NF \CodeNote   { \seq_put_right:Nn \l_tmpa_seq { \InfoLabel{Note:}~\CodeNote } }
+  \seq_if_empty:NF \l_tmpb_seq
+    { \seq_put_right:Nx \l_tmpa_seq { \exp_not:N \mbox { \seq_use:Nn \l_tmpb_seq { \exp_not:n { \hspace{1.2em} } } } } }
+  \seq_if_empty:NF \l_tmpa_seq
+    { \CodeInfo{ \seq_use:Nn \l_tmpa_seq { \hspace{1.2em} } } }
   \group_end:
   \printcode{codes/#3}
 }
 \ExplSyntaxOff
+% A label in a CodeInfo block, such as Note: or Time:, in bold red.
+\newcommand{\InfoLabel}[1]{\mbox{\textbf{\textcolor{red}{#1}}}}
 % One block of text above the code, closed by a thin line.
 % It never separates from the code in a column break.
 \newcommand{\CodeInfo}[1]{{%

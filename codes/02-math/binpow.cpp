@@ -1,11 +1,10 @@
-// O(log e)
-ll power(ll b, ll e, ll m = MOD) {
-  ll r = 1 % m;
-  b %= m;
-  if (b < 0) b += m;
-  for (; e > 0; e >>= 1) {
-    if (e & 1) r = (__int128)r * b % m;
-    b = (__int128)b * b % m;
+ll binex(ll a, ll b) {
+  a %= mod;
+  ll ans = 1;
+  while (b) {
+    if (b & 1ll) ans = ans * a % mod;
+    a = a * a % mod;
+    b /= 2;
   }
-  return r;
+  return ans;
 }

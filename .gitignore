@@ -9,3 +9,4 @@ build/
 *.synctex.gz
 *.xdv
 __pycache__/
+*.exe

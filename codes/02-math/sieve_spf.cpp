@@ -1,25 +1,28 @@
-// spf[x] = smallest prime factor of x
-const int N = 1e6 + 5;
-int spf[N];
-vector<int> primes;
+const int N = 1e7 + 5;
+bitset<N> isp;
+vector<int> primes, spf(N);
 
-void sieve() { // O(N)
-  for (int i = 2; i < N; i++) {
-    if (!spf[i]) spf[i] = i, primes.push_back(i);
-    for (int p : primes) {
-      if (p > spf[i] || (ll)i * p >= N) break;
-      spf[i * p] = p;
+void sieve() { // O(N log log N)
+  isp.set();
+  isp[0] = isp[1] = 0;
+  iota(spf.begin(), spf.end(), 0);
+  for (ll i = 2; i * i < N; i++) {
+    if (!isp[i]) continue;
+    for (ll j = i * i; j < N; j += i) {
+      isp[j] = 0;
+      if (spf[j] == j) spf[j] = i;
     }
+  }
+  for (ll i = 2; i < N; i++) {
+    if (isp[i]) primes.push_back(i);
   }
 }
 
-// {prime, exponent} pairs, O(log x)
-vector<pair<int, int>> factorize(int x) {
-  vector<pair<int, int>> f;
-  while (x > 1) {
-    int p = spf[x], c = 0;
-    while (x % p == 0) x /= p, c++;
-    f.push_back({p, c});
+vector<int> primeFact(int n) { // O(log n)
+  vector<int> v;
+  while (n != 1) {
+    v.push_back(spf[n]);
+    n /= spf[n];
   }
-  return f;
+  return v;
 }

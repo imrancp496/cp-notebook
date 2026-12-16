@@ -1,17 +1,18 @@
-// needs power(); MOD must be prime and > MX
-const int MX = 1e6 + 5;
-ll fact[MX], inv[MX];
+const int N = 1e6 + 5;
+ll fact[N], ifact[N]; 
 
-void init() {
-  fact[0] = 1;
-  for (int i = 1; i < MX; i++)
-    fact[i] = fact[i - 1] * i % MOD;
-  inv[MX - 1] = power(fact[MX - 1], MOD - 2);
-  for (int i = MX - 1; i > 0; i--)
-    inv[i - 1] = inv[i] * i % MOD;
+void init() { // call init in main before solve
+  fact[0] = 1; // mod has to be prime and >= N
+  for (int i = 1; i < N; i++) {
+    fact[i] = i * fact[i - 1] % mod;
+  }
+  ifact[N - 1] = binex(fact[N - 1], mod - 2);
+  for (int i = N - 2; i >= 0; i--) {
+    ifact[i] = (i + 1) * ifact[i + 1] % mod;
+  }
 }
-ll nCr(int n, int r) {
-  if (r < 0 || r > n) return 0;
-  ll d = inv[r] * inv[n - r] % MOD;
-  return fact[n] * d % MOD;
+
+ll ncr(ll n, ll r) {
+  if (r < 0 || r > n) return 0; 
+  return fact[n] * ifact[r] % mod * ifact[n - r] % mod;
 }

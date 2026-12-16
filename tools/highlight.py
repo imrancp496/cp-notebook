@@ -549,7 +549,7 @@ def main():
         for path in sorted((ROOT / folder).rglob("*")):
             if not path.is_file() or path.name.startswith("."):
                 continue
-            if path.suffix in (".tex", ".pdf"):
+            if path.suffix in (".tex", ".pdf", ".exe"):
                 continue
             target = OUT / path.relative_to(ROOT)
             target = target.with_name(target.name + ".tex")

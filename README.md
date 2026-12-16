@@ -27,6 +27,7 @@ On Overleaf, set the compiler to XeLaTeX and the main file to `main.tex`.
 | `config/themes/` | The colours of each theme |
 | `config/code.tex` | Code font, line grid, line wrapping |
 | `config/figures.tex` | Colours, line styles and layout of the geometry page |
+| `config/cheats.tex` | Tables of code and meaning (`cheats`, `cheatpairs`) |
 | `tools/highlight.py` | Finds keywords, types, functions and so on; runs on every build |
 | `sections/` | One file per section |
 | `codes/` | The code, one folder per section |
@@ -62,6 +63,21 @@ Up to 49 characters fit on one line. Longer lines wrap: the next line starts wit
 and `␣` at the end of the broken line means there is a space there. No `␣` means no space.
 
 Write formula lists with `\begin{formulas} \item ... \end{formulas}`, as in `sections/09-formulas.tex`.
+
+For short one-liners, use a table of code and meaning, as in the bit tricks of `sections/02-math.tex`.
+Type the code exactly as in C++ (`&`, `^`, `~` and `_` need no backslash). It runs up to `=>`:
+
+```latex
+\begin{cheats}[20]{Lowest bits}       % [20]: code column width in characters
+  \cheat x & (x - 1) => clear the lowest set bit \\
+\end{cheats}
+\begin{cheatpairs}{Identities}        % two codes per row, split by ;
+  \pair a ^ a = 0 ; a ^ 0 = a \\
+\end{cheatpairs}
+\begin{cheatlines}{}                  % one code per line; {} = no heading
+  \full a + b = (a | b) + (a & b) \\
+\end{cheatlines}
+```
 
 ## Add a diagram
 

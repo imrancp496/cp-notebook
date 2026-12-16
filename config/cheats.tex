@@ -1,0 +1,122 @@
+% Cheat tables: short code with what it means, as in sections/02-math.tex.
+%
+%   \begin{cheats}{Heading}              code | meaning
+%     \cheat x & (x - 1) => clear the lowest set bit \\
+%   \end{cheats}
+%
+%   \begin{cheats2}[9]{Heading}          code | meaning, two per line
+%     \cheat b.set() => set all bits \\  (rows fill left half, then right)
+%   \end{cheats2}
+%
+%   \begin{cheatpairs}{Heading}          code | code, for short identities
+%     \pair a ^ a = 0 ; a ^ 0 = a \\
+%   \end{cheatpairs}
+%
+%   \begin{cheatlines}{Heading}          one code per line, for long ones
+%     \full a + b = (a | b) + (a & b) \\
+%   \end{cheatlines}
+%
+% Code is typed exactly as in C++: & ^ ~ _ % # { } need no backslash.
+% After \cheat the code runs up to =>, and the meaning after it is normal LaTeX.
+% After \pair the two codes are split by ; and every row ends with \\.
+% An empty heading prints nothing, so a table can continue the one above it.
+% The optional argument of cheats is the width of the code column in characters.
+%
+% Every row is a line of its own, so a table can break between two columns.
+% The heading stays with the first row, and the last row is never alone.
+\newlength{\CheatCode}   % left column
+\newlength{\CheatText}   % right column
+\newlength{\CheatGap}    % space between the two
+\setlength{\CheatGap}{.8em}
+
+\makeatletter
+\newcount\@cheatrows      % rows of the current table so far
+\newbox\@cheatlast        % the row before the current one, not yet placed
+
+% Heading of one table.
+\newcommand{\@cheathead}[1]{%
+  \par
+  \if\relax\detokenize{#1}\relax\nobreak\else
+    \addvspace{\GapBelow}%
+    \noindent{\small\bfseries\color{heading}#1}\par\nobreak
+    \vskip 1pt\nobreak
+  \fi
+  \small \@cheatrows=0 }
+
+% A row waits in \@cheatlast until the next one comes, so the end of the table
+% knows which row is last. No column break before the first or the last row.
+\newcommand{\@cheatrow}[1]{%
+  \ifnum\@cheatrows>0
+    \penalty\ifnum\@cheatrows=1 \@M\else\z@\fi
+    \box\@cheatlast
+  \fi
+  \advance\@cheatrows\@ne
+  \setbox\@cheatlast\hbox to\linewidth{#1\hss}}
+\newcommand{\@cheatend}{%
+  \ifnum\@cheatrows>0 \penalty\@M \box\@cheatlast \fi
+  \par}
+
+% One cell: a top-aligned box of the given width, as tall as a text line.
+\newcommand{\@cheatcell}[2]{%
+  \parbox[t]{#1}{\raggedright\strut\ignorespaces#2\unskip\strut}}
+\newcommand{\@cheatcode}[2]{\@cheatcell{#1}{\ttfamily#2}}
+% A meaning is in the comment color of the code theme, to tell it from the code.
+\newcommand{\@cheattext}[2]{\@cheatcell{#1}{\color{hl-c}#2}}
+
+\newenvironment{cheats}[2][23]{%
+  \@cheathead{#2}%
+  \settowidth{\CheatCode}{\ttfamily 0}%
+  \setlength{\CheatCode}{#1\CheatCode}%
+  \setlength{\CheatText}{\dimexpr\linewidth-\CheatCode-\CheatGap\relax}%
+}{\@cheatend}
+
+% Two code | meaning pairs side by side: each \cheat fills one half, in order.
+\newlength{\CheatHalf}   % width of one half
+\newlength{\CheatMid}    % space between the two halves
+\setlength{\CheatMid}{1.2em}
+\newbox\@cheathalf       % the left half, waiting for the right one
+\newif\if@cheatleft      % true while a left half waits
+\newcommand{\@cheathalfrow}[2]{%
+  \hbox to\CheatHalf{\@cheatcode{\CheatCode}{#1}\hskip\CheatGap\@cheattext{\CheatText}{#2}\hss}}
+\newenvironment{cheats2}[2][9]{%
+  \@cheathead{#2}%
+  \setlength{\CheatHalf}{\dimexpr(\linewidth-\CheatMid)/2\relax}%
+  \settowidth{\CheatCode}{\ttfamily 0}%
+  \setlength{\CheatCode}{#1\CheatCode}%
+  \setlength{\CheatText}{\dimexpr\CheatHalf-\CheatCode-\CheatGap\relax}%
+  \@cheatleftfalse
+  \def\@cheatmeaning##1##2\\{%
+    \if@cheatleft
+      \@cheatrow{\box\@cheathalf\hskip\CheatMid\@cheathalfrow{##1}{##2}}%
+      \@cheatleftfalse
+    \else
+      \setbox\@cheathalf\@cheathalfrow{##1}{##2}\@cheatlefttrue
+    \fi}%
+}{\if@cheatleft \@cheatrow{\box\@cheathalf}\fi \@cheatend}
+
+\newenvironment{cheatpairs}[1]{%
+  \@cheathead{#1}%
+  \setlength{\CheatCode}{\dimexpr(\linewidth-\CheatGap)/2\relax}%
+}{\@cheatend}
+
+\newenvironment{cheatlines}[1]{%
+  \@cheathead{#1}%
+}{\@cheatend}
+
+% While code is read, every special character stands for itself. The group
+% closes as soon as the code is read, so the meaning is read normally.
+\newcommand{\@cheatcatcodes}{\let\do\@makeother\dospecials \catcode`\ =10\relax}
+\protected\def\cheat{\begingroup\@cheatcatcodes\@cheat}
+\def\@cheat#1=>{\endgroup\@cheatmeaning{#1}}
+\def\@cheatmeaning#1#2\\{\@cheatrow{%
+  \@cheatcode{\CheatCode}{#1}\hskip\CheatGap\@cheattext{\CheatText}{#2}}}
+\protected\def\pair{\begingroup\@cheatcatcodes\@pair}
+\protected\def\full{\begingroup\@cheatcatcodes\@full}
+% These two read up to \\ while \ is an ordinary character.
+\begingroup
+\catcode`\|=0 \catcode`\\=12
+|gdef|@pair#1;#2\\{|endgroup|@cheatrow{%
+  |@cheatcode{|CheatCode}{#1}|hskip|CheatGap|@cheatcode{|CheatCode}{#2}}}
+|gdef|@full#1\\{|endgroup|@cheatrow{|@cheatcode{|linewidth}{#1}}}
+|endgroup
+\makeatother

@@ -1,4 +1,104 @@
 \section{Mathematics \& Number Theory}
-\code{Binary Exponentiation}{02-math/binpow.cpp}
-\code{Sieve, SPF \& Prime Factorization}{02-math/sieve_spf.cpp}
-\code{nCr mod M}{02-math/ncr.cpp}
+\code[
+  note={$a^{-1} \bmod M = \texttt{binex}(a, M - 2)$},
+  time={$O(\log b)$}
+]{Binary Exponentiation}{02-math/binpow.cpp}
+\code[
+  time={0.25\,s},
+  memory={50\,MB}
+]{Sieve, SPF \& Prime Factorization}{02-math/sieve_spf.cpp}
+\code[
+  time={0.6\,s},
+  memory={70\,MB}
+]{Fast Sieve}{02-math/sieve_fast.cpp}
+\code[
+  note={Needs \texttt{binex}.},
+  time={\texttt{init} $O(N)$, \texttt{ncr} $O(1)$}
+]{nCr mod M}{02-math/ncr.cpp}
+\code[
+  time={$O(\log_b n)$}
+]{Decimal to Base B}{02-math/dec2baseb.cpp}
+
+\subsection{Bit Tricks}
+\CodeInfo{\InfoLabel{Note:} \textcolor{red}{$\ast$} does not work for $x = 0$.}
+
+\begin{cheats}[16]{Check}
+  \cheat x & (1ll << k)    => check $k$th bit: 0 if unset \\
+  \cheat x & (x - 1ll)     => \textcolor{red}{$\ast$} 0 if $x$ is a power of 2 \\
+  \cheat x & (-x)          => lowest set bit, as a value \\
+\end{cheats}
+
+\begin{cheats}[17]{Change}
+  \cheat x ^= (1ll << k)   => toggle $k$th bit \\
+  \cheat x |= (1ll << k)   => set $k$th bit \\
+  \cheat x &= ~(1ll << k)  => unset $k$th bit \\
+  \cheat x &= (x - 1ll)    => unset the lowest set bit \\
+  \cheat x |= (x + 1ll)    => set the lowest unset bit \\
+  \cheat x |= (x - 1ll)    => \textcolor{red}{$\ast$} set all bits below the lowest set bit \\
+\end{cheats}
+
+\begin{cheats}{Builtins}
+  \cheat __builtin_popcountll(x) => count of set bits \\
+  \cheat __builtin_ctzll(x)      => \textcolor{red}{$\ast$} count of trailing zeros (lsb) \\
+  \cheat __lg(x)                 => \textcolor{red}{$\ast$} msb \\
+\end{cheats}
+
+\begin{cheatpairs}{Identities}
+  \pair a | (a & b) = a        ; a & (a | b) = a \\
+  \pair a | (a ^ b) = a | b    ; a & (a ^ b) = a & ~b \\
+  \pair a ^ (a & b) = a & ~b   ; a ^ (a | b) = ~a & b \\
+\end{cheatpairs}
+\begin{cheatlines}{}
+  \full a + b = (a ^ b) + 2ll * (a & b) \\
+  \full a + b = (a | b) + (a & b) \\
+  \full a + b = a ^ b iff a & b = 0 \\
+  \full a ^ b = (a | b) - (a & b) \\
+\end{cheatlines}
+
+\begin{cheats}[16]{XOR}
+  \cheat 0 ^ 1 ^ ... ^ n   => $n,\ 1,\ n + 1,\ 0$ for $n \bmod 4 = 0, 1, 2, 3$ \\
+  \cheat x ^ (x >> 1ll)    => gray code of $x$ \\
+\end{cheats}
+
+\code{Bitmask Loops \& Bit Count}{02-math/bitman.cpp}
+
+\subsection{Bitset}
+\CodeInfo{\InfoLabel{Note:} $N$ = number of bits, fixed at compile time.}
+
+\begin{cheats}[21]{Create}
+  \cheat bitset<5> b1(10)      => from a number \\
+  \cheat bitset<5> b2("1010")  => string read right to left: \texttt{b2[0]} = 0 \\
+\end{cheats}
+\begin{cheats2}[13]{}
+  \cheat b.to_string()         => msb first \\
+  \cheat b.to_ullong()         => to \texttt{ull} \\
+  \cheat b.size()              => $N$ \\
+\end{cheats2}
+
+\begin{cheats2}[10]{One bit}
+  \cheat b.set(k)              => set $k$th bit \\
+  \cheat b.reset(k)            => unset $k$th bit \\
+  \cheat b.flip(k)             => toggle $k$th bit \\
+  \cheat b[k]                  => check $k$th bit \\
+\end{cheats2}
+
+\begin{cheats2}[9]{All bits}
+  \cheat b.set()               => set all bits \\
+  \cheat b.reset()             => unset all bits \\
+  \cheat b.flip()              => toggle all bits \\
+  \cheat b.count()             => count set bits \\
+  \cheat b.any()               => any bit set? \\
+  \cheat b.all()               => all bits set? \\
+  \cheat b.none()              => no bit set? \\
+\end{cheats2}
+
+\begin{cheats2}[9]{Operators (two bitsets: same $N$)}
+  \cheat b1 & b2               => and \\
+  \cheat b1 | b2               => or \\
+  \cheat b1 ^ b2               => xor \\
+  \cheat ~b                    => not \\
+  \cheat b1 == b2              => equal \\
+  \cheat b1 != b2              => not equal \\
+  \cheat b << s                => shift left \\
+  \cheat b >> s                => shift right \\
+\end{cheats2}

@@ -1,4 +1,8 @@
 {
+    // No inline (grey ghost text) suggestions, including Copilot's.
+    "editor.inlineSuggest.enabled": false,
+    "github.copilot.nextEditSuggestions.enabled": false,
+
     // Code files are laid out by hand to fit the notebook's columns.
     "[cpp]": {
         "editor.formatOnSave": false,
