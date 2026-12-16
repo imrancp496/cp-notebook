@@ -7,7 +7,7 @@ for((i = 1; ; i++)); do
     ./code < in.txt > out2.txt
     diff -w out1.txt out2.txt || break
     echo "Test $i: OK"
-done
-echo "Wrong!"; cat in.txt
-echo "Expected:"; cat out1.txt
-echo "Got:"; cat out2.txt #chmod +x stress
+done #chmod +x stress
+echo "Wrong!"; sed -e '$a\' in.txt
+echo "Expected:"; sed -e '$a\' out1.txt
+echo "Got:"; sed -e '$a\' out2.txt

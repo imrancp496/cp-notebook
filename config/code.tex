@@ -74,10 +74,40 @@
   \hyphenpenalty=0 \exhyphenpenalty=9000 \doublehyphendemerits=0 }
 \makeatother
 
-% \code{Title}{path inside codes/}
+% \code[note={...}, time={...}, memory={...}]{Title}{path inside codes/}
 % Adds a numbered subsection and prints the file. tools/highlight.py colours the
 % file before each build; the language follows from the file extension.
-\newcommand{\code}[2]{\subsection{#1}\printcode{codes/#2}}
+% The three options are ordinary LaTeX text. Each is printed between the title and
+% the code only when it is given, with a thin line below it; without any, the code follows the title directly.
+\ExplSyntaxOn
+\keys_define:nn { notebook / code } {
+  note   .tl_set:N = \CodeNote,   note   .value_required:n = true,
+  time   .tl_set:N = \CodeTime,   time   .value_required:n = true,
+  memory .tl_set:N = \CodeMemory, memory .value_required:n = true,
+}
+\NewDocumentCommand{\code}{ +O{} m m }{
+  \group_begin:
+  \tl_clear:N \CodeNote \tl_clear:N \CodeTime \tl_clear:N \CodeMemory
+  \keys_set:nn { notebook / code } {#1}
+  \subsection{#2}
+  \tl_if_empty:NF \CodeNote { \CodeInfo{ \textbf{Note:}~\CodeNote } }
+  \bool_lazy_and:nnF { \tl_if_empty_p:N \CodeTime } { \tl_if_empty_p:N \CodeMemory }
+    { \CodeInfo{
+        \tl_if_empty:NF \CodeTime { \mbox{\textbf{Time:}}~\CodeTime }
+        \bool_lazy_or:nnF { \tl_if_empty_p:N \CodeTime } { \tl_if_empty_p:N \CodeMemory }
+          { \hspace{1.2em} }
+        \tl_if_empty:NF \CodeMemory { \mbox{\textbf{Memory:}}~\CodeMemory } } }
+  \group_end:
+  \printcode{codes/#3}
+}
+\ExplSyntaxOff
+% One block of text above the code, closed by a thin line.
+% It never separates from the code in a column break.
+\newcommand{\CodeInfo}[1]{{%
+  \small \interlinepenalty=10000 \raggedright
+  \noindent\strut\ignorespaces #1\unskip\strut\par
+  \nobreak\hrule height .4pt\relax
+  \nobreak\vskip\GapBelow\relax}}
 \newcommand{\printcode}[1]{%
   \IfFileExists{build/highlight/#1.tex}%
     {\VerbatimInput{build/highlight/#1.tex}}%

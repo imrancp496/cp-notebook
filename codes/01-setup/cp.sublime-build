@@ -1,6 +1,6 @@
 {
   "cmd" : [
-    "g++ $file -o $file_base_name && timeout 4s ./$file_base_name<inputf.in>outputf.in"
+    "g++ $file -o $file_base_name && timeout 4s ./$file_base_name<in.in>out.in"
   ],
   "selector" : "source.cpp",
   "shell": true,

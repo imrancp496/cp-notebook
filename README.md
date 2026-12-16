@@ -43,6 +43,17 @@ On Overleaf, set the compiler to XeLaTeX and the main file to `main.tex`.
    \code{BFS (Breadth First Search)}{04-graph/bfs.cpp}
    ```
 
+Optionally, put a note and the complexities between the title and the code. Use any of the three;
+what you leave out is not printed. All of it is normal LaTeX, so keep the braces around each value:
+
+```latex
+\code[
+  note={Shortest path from $s$, all weights $w \ge 0$.},
+  time={$O((V+E)\log V)$},
+  memory={$O(V+E)$}
+]{Dijkstra (Shortest Path)}{04-graph/dijkstra.cpp}
+```
+
 The file extension sets the language: `.cpp`, `.h`, `.java`, `.sh` and `.py` are coloured, anything else
 is printed plain. Numbering and contents update by themselves.
 Start every `\section` with a `\code` or `\subsection`.

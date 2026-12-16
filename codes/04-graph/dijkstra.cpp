@@ -1,4 +1,4 @@
-// O((V + E) log V), g[u] = {v, w}, w >= 0
+// g[u] = {v, w}
 const ll INF = 4e18;
 using Graph = vector<vector<pair<int, ll>>>;
 vector<ll> dijkstra(int s, const Graph& g) {
