@@ -1,4 +1,72 @@
 \section{Data Structures}
-\code{DSU (Disjoint Set Union)}{03-data-structures/dsu.cpp}
-\code{Fenwick Tree (BIT)}{03-data-structures/fenwick.cpp}
-\code{Ordered Set}{03-data-structures/ordered_set.cpp}
+\code[
+  note={\\
+    \texttt{find(u)}: root of $u$.\\
+    \texttt{unite(u, v)}: joins the components of $u$ and $v$, \texttt{false} if already the same.\\
+    \texttt{size(u)}: size of the component containing $u$.\\
+    \texttt{same(u, v)}: are $u$ and $v$ in the same component?\\
+    \texttt{comps}: number of components.\\[1pt]
+    \textbf{0-indexed:} \texttt{DSU d(n)}.
+    \textbf{1-indexed:} \texttt{DSU d(n + 1)}, then the real number of components is \texttt{d.comps - 1},
+    as the unused node 0 is counted too.},
+  time={build $O(n)$, each function $O(\alpha(n)) \approx O(1)$ amortized}
+]{DSU (Disjoint Set Union)}{03-data-structures/dsu.cpp}
+\code[
+  time={\begin{tabular}[t]{@{}l@{\hspace{1em}}l@{}}
+    insert $n$ values & $O(n \log n)$, one \texttt{insert} $O(\log n)$ \\
+    \texttt{find\_by\_order} & $O(\log n)$ \\
+    \texttt{order\_of\_key} & $O(\log n)$ \\
+    \texttt{erase} & $O(\log n)$ \\
+  \end{tabular}}
+]{Ordered Set \& Map}{03-data-structures/ordered_set_map.cpp}
+\code[
+  note={Answers $m$ offline range queries $[l, r]$ on an array without updates.
+    Here: count of distinct values. For another problem, change \texttt{add}, \texttt{rmv} and \texttt{ans}.},
+  time={$O((n + m)\sqrt{n} + m \log m)$},
+  memory={$O(n + m)$}
+]{Mo's Algorithm}{03-data-structures/mos.cpp}
+
+\subsection{Monotonic Stack}
+\CodeInfo{\InfoLabel{Note:} \texttt{lleq(a)}: for every $i$, the index $j$ of the nearest element
+  on the left with $a_j \le a_i$, or $-1$ if there is none.}
+
+\begin{cheats}[21]{Other conditions: change the while}
+  \cheat a[stk.top()] >  a[i]  => nearest $\le a_i$ (this code) \\
+  \cheat a[stk.top()] >= a[i]  => nearest $< a_i$ \\
+  \cheat a[stk.top()] <  a[i]  => nearest $\ge a_i$ \\
+  \cheat a[stk.top()] <= a[i]  => nearest $> a_i$ \\
+\end{cheats}
+
+\begin{cheats}[6]{0-indexed: values in a[0..n-1]}
+  \cheat left   => loop $i = 0$ to $n - 1$ (this code) \\
+  \cheat right  => loop $i = n - 1$ to $0$, write $n$ instead of $-1$ \\
+\end{cheats}
+
+\begin{cheats}[6]{1-indexed: values in a[1..n], a[0] unused}
+  \cheat first  => set \texttt{n = a.size() - 1} and \texttt{idx(n + 1)} \\
+  \cheat left   => loop $i = 1$ to $n$, write $0$ instead of $-1$ \\
+  \cheat right  => loop $i = n$ to $1$, write $n + 1$ instead of $-1$ \\
+\end{cheats}
+
+\nobreak\kern2pt\hrule height .4pt\relax\nobreak\vskip\GapBelow
+\CodeInfo{\textbf{In how many subarrays is $a_i$ the minimum?} (0-indexed)\\[1pt]
+  $L_i$ = nearest index on the left with $a_j < a_i$, or $-1$.\\
+  $R_i$ = nearest index on the right with $a_j \le a_i$, or $n$.\\[1pt]
+  Start can be $L_i + 1, \ldots, i$ and end can be $i, \ldots, R_i - 1$.\\
+  Count = \texttt{1ll * (i - L[i]) * (R[i] - i)}.\\[1pt]
+  Ex: $a = \{3, 1, 2\}$, $i = 1$: $L_1 = -1$, $R_1 = 3$, count = $2 \cdot 2 = 4$:
+  $\{1\}, \{3, 1\}, \{1, 2\}, \{3, 1, 2\}$.\\[1pt]
+  \textbf{Maximum:} same, but $L_i$ with $a_j > a_i$, $R_i$ with $a_j \ge a_i$.\\[1pt]
+  Only one side has $=$, so equal values are not counted twice.}
+\CodeInfo{\InfoLabel{Time:} $O(n)$\hspace{1.2em}\InfoLabel{Memory:} $O(n)$}
+\printcode{codes/03-data-structures/monotonic-stack.cpp}
+\code[
+  note={\texttt{query(l, r)}: minimum of $a_l, \ldots, a_r$ (0-indexed, $r$ included). No updates.\\[1pt]
+    Works only for \textbf{idempotent} functions: $f(x, x) = x$, so using an element twice does not change
+    the answer. The two ranges in \texttt{query} overlap, so this is needed.\\[1pt]
+    \textbf{Works:} min, max, gcd, \texttt{\&}, \texttt{|}. \textbf{Does not work:} sum, product, xor.\\[1pt]
+    \textbf{To change the function:} replace \texttt{min} in 2 places, the \texttt{st[i][j] =} line and the
+    \texttt{return} of \texttt{query}. Ex: \texttt{max(x, y)}, \texttt{\_\_gcd(x, y)}, \texttt{(x | y)}.},
+  time={build $O(n \log n)$, query $O(1)$},
+  memory={$O(n \log n)$}
+]{Sparse Table}{03-data-structures/sparse-table.cpp}

@@ -1,12 +1,21 @@
-// 0-indexed; size < n means there is a cycle
-vector<int> topoSort(vector<vector<int>>& g) {
-  int n = g.size();
-  vector<int> in(n), order;
-  for (auto& adj : g) for (int v : adj) in[v]++;
-  for (int i = 0; i < n; i++)
-    if (!in[i]) order.push_back(i);
-  for (int i = 0; i < (int)order.size(); i++)
-    for (int v : g[order[i]])
-      if (--in[v] == 0) order.push_back(v);
-  return order;
+int n, m; cin >> n >> m;
+vector<int> adj[n];
+vector<int> in(n, 0), ans;
+for (int i = 0; i < m; i++) {
+  int u, v; cin >> u >> v;
+  u--, v--;
+  adj[u].push_back(v);
+  in[v]++;
+}
+queue<int> q;
+for (int i = 0; i < n; i++) {
+  if (!in[i]) q.push(i);
+}
+while (!q.empty()) {
+  int u = q.front();
+  q.pop();
+  ans.push_back(u);
+  for (auto v : adj[u]) {
+    if (--in[v] == 0) q.push(v);
+  }
 }

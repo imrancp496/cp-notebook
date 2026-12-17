@@ -24,6 +24,15 @@
   $3^{-1} \bmod 5 = 2$, so $x_0 = 2 \cdot 2 \bmod 5 = 4$.
   Two solutions: $x = 4$ ($k = 0$) and $x = 9$ ($k = 1$).}
 \code[
+  note={\texttt{crtGeneral(r, m)}: smallest $x \ge 0$ with $x \equiv r_i \pmod{m_i}$ for every $i$, or $-1$ if there is none.
+    The $m_i$ need not be coprime. $L$ = lcm of all $m_i$, must be $\le 9 \cdot 10^{18}$. Uses \texttt{xgcd}.\\[1pt]
+    Ex: $x \equiv 2 \pmod 3$, $x \equiv 3 \pmod 5$, $x \equiv 2 \pmod 7$:\\
+    \texttt{r = \{2, 3, 2\}}, \texttt{m = \{3, 5, 7\}} $\to$ $x = 23$.\\[1pt]
+    All solutions: $x + kL$ for $k = 0, 1, 2, \ldots$
+    Here $L = 105$: $23, 128, \ldots$},
+  time={$O(n \log \max m_i)$, $n$ = number of equations}
+]{Chinese Remainder Theorem}{02-math/crt.cpp}
+\code[
   time={0.25\,s},
   memory={50\,MB}
 ]{Sieve, SPF \& Prime Factorization}{02-math/sieve_spf.cpp}
@@ -133,6 +142,37 @@
   time={$O((n + m)\log(n + m))$},
   memory={$O(n + m)$}
 ]{Fast Fourier Transform (FFT)}{02-math/fft.cpp}
+
+\subsection{Big Integer}
+\CodeInfo{\InfoLabel{Note:} No negative numbers: \texttt{a - b} only if $a \ge b$.}
+
+\begin{cheats}[17]{How to use}
+  \cheat big a = 25;       => from a normal integer \\
+  \cheat big a("98765");   => from a string, for long numbers \\
+  \cheat big a(s);        => to read: \texttt{string s; cin >> s;} first \\
+  \cheat cout << a;        => print \\
+  \cheat a = a + b;        => instead of \texttt{a += b}, same for \texttt{- * / \%} \\
+  \cheat a = a + 1;        => instead of \texttt{a++}, same for \texttt{a--} \\
+  \cheat a.size()          => number of digits \\
+  \cheat a / b, a % b      => quotient, remainder: 17, 5 $\to$ 3, 2 \\
+  \cheat divmod(a, b)      => both at once, faster if you need both: \texttt{auto [q, r] = divmod(a, b);} gives \texttt{q} = \texttt{a / b}, \texttt{r} = \texttt{a \% b} \\
+\end{cheats}
+
+\begin{cheats}[17]{What to type (always: \texttt{struct big}, \texttt{using}, \texttt{<<} to print)}
+  \cheat a + b             => \texttt{+} \\
+  \cheat a - b             => \texttt{-} \\
+  \cheat a * b             => \texttt{*} \\
+  \cheat a < b             => \texttt{<} \ (\texttt{> <= >=} also need \texttt{<}) \\
+  \cheat a == b, a != b    => only that line \\
+  \cheat a / b, a % b      => \texttt{<}, \texttt{>=}, \texttt{-}, \texttt{divmod}, then \texttt{/} or \texttt{\%} \\
+\end{cheats}
+
+\nobreak\kern2pt\hrule height .4pt\relax\nobreak\vskip\GapBelow
+\CodeInfo{\InfoLabel{Time:} $n, m$ = number of digits of $a, b$.\\[1pt]
+  \texttt{+ -}, compare: $O(n + m)$.
+  \ \texttt{* / \%}: $O(nm)$.\\[1pt]
+  \InfoLabel{Memory:} $O(n + m)$}
+\printcode{codes/02-math/bigint.cpp}
 
 \subsection{Bit Tricks}
 \CodeInfo{\InfoLabel{Note:} \textcolor{red}{$\ast$} does not work for $x = 0$.}

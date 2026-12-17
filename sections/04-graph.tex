@@ -1,5 +1,14 @@
 \section{Graph Theory}
-\code{Topological Sort}{04-graph/topo_sort.cpp}
+\code[
+  note={If \texttt{ans.size() != n}, the graph has a cycle.},
+  time={$O(n + m)$},
+  memory={$O(n + m)$}
+]{Topological Sort}{04-graph/topo_sort.cpp}
+\code[
+  time={$O(n + m)$},
+  memory={$O(n + m)$}
+]{0-1 BFS}{04-graph/bfs-01.cpp}
+\code{Bipartite Check}{04-graph/bipartite.cpp}
 \code[
   note={Shortest path from $s$ to every node, all weights $w \ge 0$. Unreachable nodes keep $d[v] = \infty$.},
   time={$O((V+E)\log V)$},

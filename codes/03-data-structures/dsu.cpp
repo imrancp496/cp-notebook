@@ -1,15 +1,34 @@
 struct DSU {
-  vector<int> p; // p[root] = -size
-  DSU(int n) : p(n + 1, -1) {}
-  int find(int x) {
-    return p[x] < 0 ? x : p[x] = find(p[x]);
+  int comps;
+  vector<int> par, sz;
+  DSU(int n) : comps(n), par(n), sz(n, 1) {
+    iota(par.begin(), par.end(), 0);
   }
-  int size(int x) { return -p[find(x)]; }
-  bool unite(int a, int b) {
-    a = find(a), b = find(b);
-    if (a == b) return false;
-    if (p[a] > p[b]) swap(a, b);
-    p[a] += p[b], p[b] = a;
+
+  // use find(u) to get the root of u, not par[u]
+  int find(int u) {
+    while (par[u] != u) {
+      par[u] = par[par[u]];
+      u = par[u];
+    }
+    return u;
+  }
+  
+  bool unite(int u, int v) {
+    u = find(u), v = find(v);
+    if (u == v) return false;
+    if (sz[u] < sz[v]) swap(u, v);
+    par[v] = u;
+    sz[u] += sz[v];
+    comps--;
     return true;
+  }
+
+  int size(int u) { 
+    return sz[find(u)];
+  }
+
+  bool same(int u, int v) { 
+    return find(u) == find(v); 
   }
 };
