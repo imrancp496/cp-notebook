@@ -1,4 +1,4 @@
-ll binex(ll a, ll b) {
+ll binex(ll a, ll b, ll mod = ::mod) {
   a %= mod; if (a < 0) a += mod;
   ll res = 1 % mod;
   while (b > 0) {

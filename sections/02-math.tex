@@ -18,6 +18,10 @@
   memory={70\,MB}
 ]{Fast Sieve}{02-math/sieve_fast.cpp}
 \code[
+  note={Always correct for every $n < 2^{63}$. Uses \texttt{binex}.},
+  time={$O(7\log n)$}
+]{Miller--Rabin Primality Test}{02-math/miller-rabin.cpp}
+\code[
   note={NOD = number of divisors, SOD = sum of divisors.
     Needs \texttt{primes} with every prime up to $\sqrt{n}$:
     sieve up to $\sqrt{n}$, not that many primes.},

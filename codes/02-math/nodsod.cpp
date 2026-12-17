@@ -1,6 +1,6 @@
 ll nod(ll n) {
   ll res = 1;
-  for (ll i = 0; i < primes.size() && 1ll * primes[i] * primes[i] <= n; i++) {
+  for (ll i = 0; i < primes.size() and 1ll * primes[i] * primes[i] <= n; i++) {
     if (n % primes[i] == 0) {
       ll p = 0;
       while (n % primes[i] == 0) {
