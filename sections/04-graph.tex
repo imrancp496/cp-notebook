@@ -10,8 +10,48 @@
 ]{0-1 BFS}{04-graph/bfs-01.cpp}
 \code{Bipartite Check}{04-graph/bipartite.cpp}
 \code[
-  note={Shortest path from $s$ to every node, all weights $w \ge 0$. Unreachable nodes keep $d[v] = \infty$.},
-  time={$O((V+E)\log V)$},
-  memory={$O(V+E)$}
+  time={\label{dijkstra}$O((n + m) \log n)$}
 ]{Dijkstra (Shortest Path)}{04-graph/dijkstra.cpp}
-\code{LCA \& Binary Lifting}{04-graph/lca.cpp}
+\code[
+  note={For the path, copy \texttt{getPath} from Dijkstra (section \ref{dijkstra}).
+    Call it only if \texttt{negCycle} is \texttt{false}.},
+  time={$O(nm)$}
+]{Bellman--Ford (Negative Weights)}{04-graph/bellman.cpp}
+\code[
+  note={Shortest distance between every pair of nodes, 0-indexed. Negative weights are fine.\\[1pt]
+    \textbf{Before:} \texttt{adj[i][j]} = weight or \texttt{INF}, \texttt{adj[i][i]} = 0.\\
+    \textbf{After:} \texttt{adj[i][j]} = distance from $i$ to $j$ or \texttt{INF}.\\[1pt]
+    \texttt{hasNegCycle}: call after \texttt{floyd}. If \texttt{true}, distances are wrong.},
+  time={$O(n^3)$},
+  memory={$O(n^2)$}
+]{Floyd--Warshall (All Pairs)}{04-graph/floyd.cpp}
+\code[
+  note={\label{kruskal}Needs \texttt{DSU} (section \ref{dsu}). \texttt{chosen} = edges of the tree.},
+  time={$O(m \log m)$}
+]{Minimum Spanning Tree (MST, Kruskal)}{04-graph/mst.cpp}
+\code[
+  note={For \textbf{dense} graphs ($m$ close to $n^2$), otherwise use Kruskal (section \ref{kruskal}).\\[1pt]
+    \texttt{adj[u][v]} = weight or \texttt{INF}. \texttt{mn[v]} = cheapest edge from the tree to $v$.\\[1pt]
+    \textbf{Max spanning tree:} \texttt{INF} $\to$ \texttt{-INF}, \texttt{min} $\to$ \texttt{max},
+    \texttt{mn[v] < mn[u]} $\to$ \texttt{mn[v] > mn[u]}.},
+  time={$O(n^2)$},
+  memory={$O(n^2)$}
+]{Minimum Spanning Tree (MST, Prim)}{04-graph/prim.cpp}
+\code[
+  note={\texttt{LCA t(adj, root);} builds it for a tree.
+    1-indexed: \texttt{adj} of size $n + 1$, root 1.\\[1pt]
+    \texttt{t.kth(u, k)}: $k$-th ancestor of $u$ ($k = 1$: parent), $-1$ if none.\\
+    \texttt{t.lca(a, b)}: lowest common ancestor of $a$ and $b$.\\
+    \texttt{t.dist(a, b)}: number of edges between $a$ and $b$.\\
+    \texttt{t.isanc(u, v)}: is $u$ an ancestor of $v$? $u$ is its own ancestor.\\
+    \texttt{t.dep[u]}: depth of $u$, root is 0.},
+  time={\begin{tabular}[t]{@{}l@{\hspace{1em}}l@{}}
+    build & $O(n \log n)$ \\
+    \texttt{kth}, \texttt{lca}, \texttt{dist} & $O(\log n)$ each \\
+    \texttt{isanc} & $O(1)$ \\
+  \end{tabular}}
+]{LCA \& Binary Lifting}{04-graph/lca.cpp}
+\code[
+  note={The subtree of $u$ starts at \texttt{tin[u]} and ends at \texttt{tout[u]} in \texttt{flat}.
+    \texttt{tin} and \texttt{tout} are positions in \texttt{flat}.}
+]{Euler Tour}{04-graph/euler-tour.cpp}
