@@ -18,6 +18,12 @@
   memory={70\,MB}
 ]{Fast Sieve}{02-math/sieve_fast.cpp}
 \code[
+  note={NOD = number of divisors, SOD = sum of divisors.
+    Needs \texttt{primes} with every prime up to $\sqrt{n}$:
+    sieve up to $\sqrt{n}$, not that many primes.},
+  time={$O(\sqrt{n} / \ln n)$}
+]{Divisors (NOD \& SOD)}{02-math/nodsod.cpp}
+\code[
   note={Needs \texttt{binex}.},
   time={\texttt{init} $O(N)$, \texttt{ncr} $O(1)$}
 ]{nCr mod M}{02-math/ncr.cpp}
