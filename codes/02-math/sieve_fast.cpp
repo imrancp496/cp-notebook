@@ -13,5 +13,6 @@ void sieve_fast() { // O(N log log N)
   }
   for (ll i = 3; i < N; i += 2) {
     if (isp[i]) primes.push_back(i);
+    // isp[i] = 1 for all even keep in mind
   }
 }

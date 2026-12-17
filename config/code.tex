@@ -77,9 +77,8 @@
 % \code[note={...}, time={...}, memory={...}]{Title}{path inside codes/}
 % Adds a numbered subsection and prints the file. tools/highlight.py colours the
 % file before each build; the language follows from the file extension.
-% The three options are ordinary LaTeX text. The ones given are printed together in
-% one block between the title and the code, with a thin line below it; without any,
-% the code follows the title directly.
+% The three options are ordinary LaTeX text. The ones given are printed between the
+% title and the code, with a thin line below; without any, the code follows directly.
 \ExplSyntaxOn
 \keys_define:nn { notebook / code } {
   note   .tl_set:N = \CodeNote,   note   .value_required:n = true,
@@ -91,8 +90,8 @@
   \tl_clear:N \CodeNote \tl_clear:N \CodeTime \tl_clear:N \CodeMemory
   \keys_set:nn { notebook / code } {#1}
   \subsection{#2}
-  % All given parts in one block, 1.2em apart. Time and memory stay together
-  % on one line: after a long note they go to the next line.
+  % All given parts on one row, 1.2em apart. Time and memory always stay together:
+  % after a long note they get their own row below a thin line.
   \seq_clear:N \l_tmpa_seq
   \seq_clear:N \l_tmpb_seq
   \tl_if_empty:NF \CodeTime   { \seq_put_right:Nn \l_tmpb_seq { \InfoLabel{Time:}~\CodeTime } }
@@ -101,7 +100,16 @@
   \seq_if_empty:NF \l_tmpb_seq
     { \seq_put_right:Nx \l_tmpa_seq { \exp_not:N \mbox { \seq_use:Nn \l_tmpb_seq { \exp_not:n { \hspace{1.2em} } } } } }
   \seq_if_empty:NF \l_tmpa_seq
-    { \CodeInfo{ \seq_use:Nn \l_tmpa_seq { \hspace{1.2em} } } }
+    {
+      % Does everything fit on one row? If not, a line separates the note from the rest.
+      \vbox_set:Nn \l_tmpa_box
+        { \small \raggedright \noindent \seq_use:Nn \l_tmpa_seq { \hspace{1.2em} } \par }
+      \bool_lazy_and:nnTF
+        { \int_compare_p:n { \seq_count:N \l_tmpa_seq > 1 } }
+        { \dim_compare_p:n { \box_ht:N \l_tmpa_box > 12pt } }
+        { \seq_map_inline:Nn \l_tmpa_seq { \CodeInfo{##1} } }
+        { \CodeInfo{ \seq_use:Nn \l_tmpa_seq { \hspace{1.2em} } } }
+    }
   \group_end:
   \printcode{codes/#3}
 }
@@ -112,7 +120,8 @@
 % It never separates from the code in a column break.
 \newcommand{\CodeInfo}[1]{{%
   \small \interlinepenalty=10000 \raggedright
-  \noindent\strut\ignorespaces #1\unskip\strut\par
+  \noindent\strut\ignorespaces #1\ifvmode \nobreak\kern2pt \else \unskip\strut\par \fi  % vmode: ends with a list
+  \ifdim\prevdepth>\dp\strutbox \nobreak\kern1.2pt\fi  % room below fractions
   \nobreak\hrule height .4pt\relax
   \nobreak\vskip\GapBelow\relax}}
 \newcommand{\printcode}[1]{%

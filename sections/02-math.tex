@@ -1,8 +1,14 @@
 \section{Mathematics \& Number Theory}
 \code[
-  note={$a^{-1} \bmod M = \texttt{binex}(a, M - 2)$},
+  note={$a^{-1} \bmod M = \texttt{binex}(a, M - 2)$ only if $M$ is prime and $M \nmid a$.
+    If $M$ is not prime, use Mod Inverse \& Extended Euclidean (section \ref{xgcd}).},
   time={$O(\log b)$}
 ]{Binary Exponentiation}{02-math/binpow.cpp}
+\code[
+  note={\label{xgcd}Finds $x_0, y_0$ for $ax_0 + by_0 = g = \gcd(a, b)$.
+    All solutions: $x = x_0 + k\frac{b}{g}$, \ $y = y_0 - k\frac{a}{g}$, where $k$ is any integer.},
+  time={$O(\log\min(a, b))$}
+]{Mod Inverse \& Extended Euclidean}{02-math/xgcd.cpp}
 \code[
   time={0.25\,s},
   memory={50\,MB}
@@ -15,6 +21,25 @@
   note={Needs \texttt{binex}.},
   time={\texttt{init} $O(N)$, \texttt{ncr} $O(1)$}
 ]{nCr mod M}{02-math/ncr.cpp}
+\code[
+  note={For prime $p$, $\texttt{legend}(n, p) = v_p(n!)$ = exponent of $p$ in $n!$,
+    the largest $e$ with $p^e \mid n!$.\\[1pt]
+    $v_p(n!) = \big\lfloor \frac{n}{p} \big\rfloor + \big\lfloor \frac{n}{p^2} \big\rfloor
+      + \big\lfloor \frac{n}{p^3} \big\rfloor + \cdots$ \ (stop when $p^i > n$)\\[1pt]
+    Uses:
+    \begin{enumerate}
+      \item \textbf{Trailing zeros of $n!$:} $\texttt{legend}(n, 5)$.
+        Each zero needs $2 \cdot 5$, and there are always enough 2s.
+      \item \textbf{Is $\binom nk$ divisible by $p$?} The exponent of $p$ in $\binom nk$ is
+        $\texttt{legend}(n, p) - \texttt{legend}(k, p) - \texttt{legend}(n - k, p)$.
+        Divisible if it is $> 0$. Works for $n \ge p$ too.
+      \item \textbf{Largest $t$ with $m^t \mid n!$:} factorize $m = \prod p_i^{e_i}$, then
+        $t = \min_i \lfloor \texttt{legend}(n, p_i) / e_i \rfloor$. So $m \mid n!$ if $t \ge 1$.\\
+        Ex: $m = 12 = 2^2 \cdot 3$, $n = 10$: $t = \min(\lfloor 8/2 \rfloor, \lfloor 4/1 \rfloor) = 4$.
+      \item \textbf{Trailing zeros of $n!$ in base $b$:} use 3 with $m = b$.
+    \end{enumerate}},
+  time={$O(\log_p n)$}
+]{Legendre's Formula}{02-math/legend.cpp}
 \code[
   time={$O(\log_b n)$}
 ]{Decimal to Base B}{02-math/dec2baseb.cpp}
