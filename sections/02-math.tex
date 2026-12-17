@@ -9,6 +9,20 @@
     All solutions: $x = x_0 + k\frac{b}{g}$, \ $y = y_0 - k\frac{a}{g}$, where $k$ is any integer.},
   time={$O(\log\min(a, b))$}
 ]{Mod Inverse \& Extended Euclidean}{02-math/xgcd.cpp}
+
+\subsection{Linear Congruence Equation}
+\CodeInfo{Solve $ax \equiv b \pmod n$.
+  If $a$ or $b$ is negative, reduce it mod $n$ first: add $n$ until it is in $[0, n)$,
+  in code \texttt{(a \% n + n) \% n}. Ex: $-13 \bmod 10 = -13 + 2 \cdot 10 = 7$.\\[1pt]
+  \textbf{Step 1:} Let $g = \gcd(a, n)$. If $g \nmid b$, there is no solution.\\[1pt]
+  \textbf{Step 2:} Otherwise divide $a, b, n$ by $g$. New equation: $a'x \equiv b' \pmod{n'}$.\\[1pt]
+  \textbf{Step 3:} Find $a'^{-1} \bmod n'$ with \texttt{modinv} (section \ref{xgcd}).
+    Multiply both sides by $a'^{-1}$: $x_0 \equiv b' \cdot a'^{-1} \pmod{n'}$.\\[1pt]
+  \textbf{Step 4:} There are $g$ distinct solutions mod $n$:
+    $x = x_0 + k n'$, where $k = 0, 1, \ldots, g - 1$.}
+\CodeInfo{\textbf{Ex:} $6x \equiv 4 \pmod{10}$. $g = 2$ and $2 \mid 4$, so $3x \equiv 2 \pmod 5$.
+  $3^{-1} \bmod 5 = 2$, so $x_0 = 2 \cdot 2 \bmod 5 = 4$.
+  Two solutions: $x = 4$ ($k = 0$) and $x = 9$ ($k = 1$).}
 \code[
   time={0.25\,s},
   memory={50\,MB}
@@ -17,6 +31,13 @@
   time={0.6\,s},
   memory={70\,MB}
 ]{Fast Sieve}{02-math/sieve_fast.cpp}
+\code[
+  note={All primes in $[l, r]$.
+    Needs \texttt{primes} with every prime up to $\sqrt{r}$:
+    sieve up to $\sqrt{r}$ first.},
+  time={$O((r - l + 1)\log\log r + \sqrt{r})$},
+  memory={$O(r - l + 1)$}
+]{Segmented Sieve}{02-math/seg_sieve.cpp}
 \code[
   note={Always correct for every $n < 2^{63}$. Uses \texttt{binex}.},
   time={$O(7\log n)$}
@@ -28,9 +49,50 @@
   time={$O(\sqrt{n} / \ln n)$}
 ]{Divisors (NOD \& SOD)}{02-math/nodsod.cpp}
 \code[
+  note={$\varphi(n)$ = count of $1 \le k \le n$ with $\gcd(k, n) = 1$.\\[1pt]
+    $\varphi(n) = n \prod_{p \mid n} \big(1 - \frac{1}{p}\big)$, where $p$ runs over the distinct primes dividing $n$.\\[1pt]
+    Formulas ($p$ prime, $g = \gcd$):
+    \begin{enumerate}
+      \item $\varphi(p) = p - 1$, \ $\varphi(p^k) = p^k - p^{k-1}$.
+      \item $\varphi(ab) = \varphi(a)\varphi(b)$ if $\gcd(a, b) = 1$;
+        in general $\varphi(ab) = \varphi(a)\varphi(b) \frac{g}{\varphi(g)}$, $g = \gcd(a, b)$.
+      \item $\sum_{d \mid n} \varphi(d) = n$.
+      \item \textbf{Euler:} $a^{\varphi(m)} \equiv 1 \pmod m$ if $\gcd(a, m) = 1$.
+        So $a^b \equiv a^{b \bmod \varphi(m)} \pmod m$ and $a^{-1} \equiv a^{\varphi(m) - 1} \pmod m$.
+      \item \textbf{Any $a$, $m$:} $a^b \equiv a^{\varphi(m) + (b \bmod \varphi(m))} \pmod m$ if $b \ge \log_2 m$.
+        Use for towers $a^{b^c} \bmod m$.
+      \item Count of $1 \le k \le n$ with $\gcd(k, n) = d$ is $\varphi(n/d)$.
+      \item $\sum_{k=1}^{n} \gcd(k, n) = \sum_{d \mid n} d \cdot \varphi(n/d)$.
+      \item Sum of $1 \le k \le n$ with $\gcd(k, n) = 1$ is $\frac{n\varphi(n)}{2}$ for $n > 1$.
+      \item Pairs $1 \le i, j \le n$ with $\gcd(i, j) = 1$: $2\sum_{k=1}^{n} \varphi(k) - 1$.
+      \item $\varphi(n)$ is even for $n \ge 3$.
+    \end{enumerate}
+    \texttt{phi}: one $n$, up to about $10^{16}$.
+    \texttt{phi\_till\_n}: $\varphi$ of every $0 \ldots n$, $n$ up to about $10^7$.},
+  time={\texttt{phi} $O(\sqrt{n})$, \texttt{phi\_till\_n} $O(n\log\log n)$}
+]{Euler Totient Function (PHI Function)}{02-math/phi.cpp}
+\code[
   note={Needs \texttt{binex}.},
   time={\texttt{init} $O(N)$, \texttt{ncr} $O(1)$}
 ]{nCr mod M}{02-math/ncr.cpp}
+\code[
+  note={\texttt{solve}: count of $x$ in $[l, r]$ ($l \ge 1$) divisible by \emph{none} of the primes in \texttt{p}.
+    \texttt{cnt(x)} = multiples of $x$ in $[l, r]$. Steps for $\texttt{p} = \{2, 3, 5, 7\}$:
+    \begin{enumerate}
+      \item Start with every number: $r - l + 1$.
+      \item Remove the multiples of 2, 3, 5 and 7.
+      \item Some were removed twice (6 is a multiple of both 2 and 3),
+        so add back the multiples of each pair: 6, 10, 14, 15, 21, 35.
+      \item Numbers divisible by 3 of the primes were now added back once too often,
+        so remove the multiples of each triple: 30, 42, 70, 105.
+      \item Add back the multiples of all 4: 210.
+    \end{enumerate}
+    Each mask is one group of primes, \texttt{prod} its product:
+    odd count of primes $\Rightarrow$ subtract, even $\Rightarrow$ add.
+    Ex: $[1, 100] \to 22$ (1 and the 21 primes from 11 to 97).\\[1pt]
+    With many primes \texttt{prod} can overflow: once $\texttt{prod} > r$, \texttt{cnt} is 0, so stop multiplying.},
+  time={$O(2^k \cdot k)$, $k$ = number of primes}
+]{Inclusion--Exclusion}{02-math/inclusion-exclusion.cpp}
 \code[
   note={For prime $p$, $\texttt{legend}(n, p) = v_p(n!)$ = exponent of $p$ in $n!$,
     the largest $e$ with $p^e \mid n!$.\\[1pt]
@@ -53,6 +115,24 @@
 \code[
   time={$O(\log_b n)$}
 ]{Decimal to Base B}{02-math/dec2baseb.cpp}
+\code[
+  note={\texttt{mul}: $a$ is $n \times k$, $b$ is $k \times m$, result is $n \times m$.
+    \texttt{matex}: $a^p$ for a square $n \times n$ matrix $a$. Entries must be in $[0, \texttt{mod})$.},
+  time={\texttt{mul} $O(nkm)$, \texttt{matex} $O(n^3 \log p)$}
+]{Matrix Multiplication \& Exponentiation}{02-math/matex.cpp}
+\code[
+  note={Multiplies two polynomials. Pass coefficients, lowest power first:
+    \texttt{a[i]} = coefficient of $x^i$. Both must be non-empty.
+    \texttt{mul(a, b)} returns $c$ of size $n + m - 1$ with $c_k = \sum_{i + j = k} a_i b_j$.\\[1pt]
+    Ex: $(1 + 2x + 3x^2)(4 + 5x)$: \texttt{mul(\{1, 2, 3\}, \{4, 5\})} = \texttt{\{4, 13, 22, 15\}},
+    i.e.\ $4 + 13x + 22x^2 + 15x^3$.\\[1pt]
+    \textbf{Safe:} every $c_k \le$ about $10^{13}$, e.g.\ $n = 10^6$ with values $\le 3000$,
+    or $n = 10^5$ with values $\le 10^4$.
+    \textbf{Not safe:} $c_k$ around $10^{14}$ or more: rounding gives wrong answers.
+    Not for values mod $10^9 + 7$.},
+  time={$O((n + m)\log(n + m))$},
+  memory={$O(n + m)$}
+]{Fast Fourier Transform (FFT)}{02-math/fft.cpp}
 
 \subsection{Bit Tricks}
 \CodeInfo{\InfoLabel{Note:} \textcolor{red}{$\ast$} does not work for $x = 0$.}
