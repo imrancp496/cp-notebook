@@ -1,3 +1,36 @@
 \section{String Algorithms}
-\code{KMP (Pattern Matching)}{05-string/kmp.cpp}
-\code{Z-Algorithm}{05-string/z_function.cpp}
+\code[
+  note={\texttt{kmp(s, p)}: every index where \texttt{p} occurs in \texttt{s} (0-indexed start, overlaps included).
+    Ex: \texttt{s = "abababa"}, \texttt{p = "aba"} $\to$ \{0, 2, 4\}.\\[1pt]
+    \texttt{getPi(s)}: \texttt{pi[i]} = length of the longest proper prefix of \texttt{s[0..i]} that is also its suffix.},
+  time={$O(n + m)$, $n$ = $|s|$, $m$ = $|p|$},
+  memory={$O(n + m)$}
+]{KMP (Pattern Matching)}{05-string/kmp.cpp}
+\code[
+  note={\texttt{z[i]} = length of the longest common prefix of \texttt{s} and \texttt{s[i..]}, \texttt{z[0] = 0}.
+    Ex: \texttt{"aabxaab"} $\to$ \{0, 1, 0, 0, 3, 1, 0\}.\\[1pt]
+    \textbf{Find \texttt{p} in \texttt{s}:} run on \texttt{t = p + '\$' + s}. Every $i$ with \texttt{z[i] == |p|}
+    is a match starting at $i - |p| - 1$ in \texttt{s}. \texttt{'\$'} must not appear in \texttt{p} or \texttt{s}.
+    Ex: \texttt{p = "ab"}, \texttt{s = "abcab"} $\to$ 0, 3.},
+  time={$O(n)$},
+  memory={$O(n)$}
+]{Z-Algorithm}{05-string/z_function.cpp}
+\code[
+  note={Hash of any substring in $O(1)$, two mods so collisions are almost impossible.
+    Call \texttt{precompute()} once first, then \texttt{HashedString h(s);} and \texttt{h.getHash(l, r)}
+    for \texttt{s[l..r]} (0-indexed, $r$ included). Strings must be shorter than \texttt{MAX}.\\[1pt]
+    \textbf{Lowercase only.} For other characters: \texttt{s[i] - 'a' + 1} $\to$ \texttt{s[i]}
+    and a base larger than 128, e.g.\ \texttt{pr = \{131, 137\}}.\\[1pt]
+    \textbf{Uses:}
+    \begin{enumerate}
+      \item \textbf{Equal substrings:} \texttt{h.getHash(l1, r1) == h.getHash(l2, r2)}.
+        Ex: \texttt{"abcabc"}: \texttt{getHash(0, 2) == getHash(3, 5)}.
+      \item \textbf{Find \texttt{p} in \texttt{s}:} \texttt{HashedString hp(p);} match at $i$ if
+        \texttt{h.getHash(i, i+m-1) == hp.getHash(0, m-1)}.
+      \item \textbf{Palindrome:} \texttt{rh} = hash of reversed \texttt{s}. \texttt{s[l..r]} is one if
+        \texttt{h.getHash(l, r) == rh.getHash(n-1-r, n-1-l)}.
+      \item \textbf{Distinct substrings of length $k$:} put each \texttt{h.getHash(i, i+k-1)} in a \texttt{set}, answer = its size.
+    \end{enumerate}},
+  time={\begin{tabular}[t]{@{}l@{\hspace{1em}}l@{}} \texttt{precompute} & $O(\texttt{MAX})$ \\ build & $O(n)$ \\ \texttt{getHash} & $O(1)$ \\ \end{tabular}},
+  memory={$O(\texttt{MAX} + n)$}
+]{String Hashing}{05-string/string-hash.cpp}

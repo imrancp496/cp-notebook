@@ -15,7 +15,7 @@
 \hypersetup{pdftitle={\TeamName{} Notebook}}
 
 % Vertical spacing. These five values control every gap in the notebook.
-\newcommand{\GapAbove}{5.2pt}     % content -> next section or subsection bar
+\newcommand{\GapAbove}{5.2pt plus 14pt}  % content -> next section or subsection bar; stretches to fill a column
 \newcommand{\GapBelow}{2.8pt}     % section or subsection bar -> content
 \newcommand{\CodeHeight}{7.2pt}   % code line: part above the baseline
 \newcommand{\CodeDepth}{2pt}      % code line: part below the baseline
@@ -25,7 +25,7 @@
 \setlength{\columnsep}{10.5pt}
 \setlength{\columnseprule}{1pt}
 \setlength{\multicolsep}{0pt}
-\raggedcolumns
+\flushcolumns  % every column reaches the bottom: the gaps above headings stretch
 % Fill each column: a heading starts wherever it fits with one line below it.
 % A heading never ends a column and the last line of a block is never alone.
 \makeatletter
@@ -55,8 +55,9 @@
 \renewcommand{\headruleskip}{-1pt}
 
 % Page-limit warning
+% The cover page does not count.
 \AddToHook{enddocument/afterlastpage}{%
-  \ifnum\ReadonlyShipoutCounter>\PageLimit\relax
-    \PackageWarningNoLine{notebook}{\the\ReadonlyShipoutCounter\space pages,
-      over the limit of \PageLimit}%
+  \ifnum\numexpr\ReadonlyShipoutCounter-1\relax>\PageLimit\relax
+    \PackageWarningNoLine{notebook}{\the\numexpr\ReadonlyShipoutCounter-1\relax\space
+      pages without the cover, over the limit of \PageLimit}%
   \fi}

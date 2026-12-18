@@ -44,6 +44,7 @@
   \let\FV@ProcessLine\FV@ListProcessLine@iv}
 \renewcommand{\FV@ListProcessLine@iv}[1]{%
   \penalty\interlinepenalty
+  \vskip 0pt plus .25pt  % a little stretch, so a column of code reaches the bottom
   \PutCodeLine
   \setbox\@tempboxa=\FV@ListProcessLine{#1}}
 \makeatother

@@ -5,4 +5,19 @@
     \texttt{graph}: $O(n\log n\log m)$}
 ]{Stress Testing -- Generator}{01-setup/gen.cpp}
 \code{Stress Testing -- Checker}{01-setup/stress.sh}
-\code{Debugging}{01-setup/debug.cpp}
+\code[
+  note={Paste after \texttt{using namespace std;}. Prints to \texttt{cerr}, so it never mixes with the answer in \texttt{cout}.\\[1pt]
+    \texttt{dbg(n, v, mp);} prints the line number, the names, then the values:\\
+    \texttt{9 [n, v, mp]: 3 \{10, 20, 30\} \{(ab, \{(1, 2), (3, 4)\})\}}\\
+    Works on numbers, strings, pairs and any container (\texttt{vector}, \texttt{set}, \texttt{map}, nested ones).
+    A plain array \texttt{int a[n]} prints as an address: use \texttt{dbg(vector<int>(a, a + n))}.\\[1pt]
+    \texttt{tham();} stops the program until you press Enter. It reads the keyboard, not \texttt{cin},
+    so no input is eaten, even with \texttt{< in.txt}.\\[1pt]
+    \textbf{How it works:} \texttt{is\_it} is true for types with an \texttt{::iterator} (containers).
+    \texttt{pr} prints those as \texttt{\{...\}}, calling itself for each element; a pair as \texttt{(a, b)};
+    anything else with \texttt{cerr <<}. Strings are left out, so they print as text.
+    \texttt{\#\_\_VA\_ARGS\_\_} turns the arguments into the text \texttt{"n, v, mp"}.\\[1pt]
+    \textbf{Before submitting:} delete the \texttt{dbg}/\texttt{tham} calls, or turn them all off with
+    \texttt{\#define dbg(...)} and an empty \texttt{tham}. Output to \texttt{cerr} is ignored by judges but slow.},
+  time={\texttt{dbg} $O(\text{size of what is printed})$}
+]{Debugging}{01-setup/debug.cpp}

@@ -1,4 +1,3 @@
-// dbg(x, v, mp): nested containers, pairs
 template<class T, class = void>
 struct is_it : false_type {};
 template<class T>
@@ -31,3 +30,13 @@ void dbg_out(const T&... x) {
   cerr << endl;
 }
 #define dbg(...) cerr << __LINE__ << " [" << #__VA_ARGS__ << "]:", dbg_out(__VA_ARGS__)
+
+void tham() {
+  cerr << "-- paused, press Enter --" << endl;
+#ifdef _WIN32
+  ifstream key("CON");
+#else
+  ifstream key("/dev/tty");
+#endif
+  key.get();
+}

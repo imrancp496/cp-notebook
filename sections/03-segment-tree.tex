@@ -1,0 +1,68 @@
+\section{Segment Tree}
+\code[
+  note={Node \texttt{n} covers \texttt{a[b..e]} (inclusive); its children are \texttt{2n}, \texttt{2n+1}.\\[1pt]
+    Fill \texttt{a}, then \texttt{st.build(1, 1, n)}.
+    \texttt{st.upd(1, 1, n, i, x)}: \texttt{a[i] = x}.
+    \texttt{st.query(1, 1, n, l, r)}: max of \texttt{a[l..r]}.\\
+    0-indexed: use \texttt{0, n - 1} instead of \texttt{1, n}.
+    For min: \texttt{min} instead of \texttt{max}, and return \texttt{inf} instead of \texttt{-inf}.},
+  time={\texttt{build} $O(n)$, \texttt{upd}, \texttt{query} $O(\log n)$},
+  memory={$O(4N)$}
+]{Segment Tree (Point Update, Range Max)}{03-segment-tree/seg-point-max.cpp}
+\code[
+  note={Range add, range sum, inclusive $[l, r]$. Same calls and indexing as above:\\
+    \texttt{st.build(1, 1, n)}.
+    \texttt{st.upd(1, 1, n, l, r, v)}: add \texttt{v} to \texttt{a[l..r]}.
+    \texttt{st.query(1, 1, n, l, r)}: sum of \texttt{a[l..r]}.\\
+    \texttt{lazy[n]}: a value still to be added to the whole node; \texttt{push} applies it and passes it to the children.},
+  time={\texttt{build} $O(n)$, others $O(\log n)$},
+  memory={$O(4N)$}
+]{Segment Tree (Lazy Propagation)}{03-segment-tree/seg-lazy.cpp}
+
+\subsection{Segment Tree (Master Template)}
+\CodeInfo{\InfoLabel{Note:} 0-indexed, every range is half-open $[l, r)$.
+  \texttt{init(n)}, then \texttt{build(a)}.\\
+  \InfoLabel{Time:} \texttt{build} $O(n)$, others $O(\log n)$
+  \hspace{1.2em}\InfoLabel{Memory:} $O(n)$}
+\CodeInfo{\textbf{SegTree.} \texttt{set(i, v)}: \texttt{a[i] = v}.
+  \texttt{query(l, r)}: \texttt{combine} of \texttt{a[l..r-1]}.
+  Change \texttt{NEUTRAL} and \texttt{combine}:\\[1pt]
+  \begin{tabular}{@{}l@{\hspace{1em}}l@{\hspace{1em}}l@{}}
+    sum & \texttt{0} & \texttt{a + b} \\
+    min & \texttt{INF} & \texttt{min(a, b)} \\
+    max & \texttt{-INF} & \texttt{max(a, b)} \\
+    gcd & \texttt{0} & \texttt{gcd(a, b)} \\
+    xor & \texttt{0} & \texttt{a \textasciicircum{} b} \\
+  \end{tabular}\\[1pt]
+  \texttt{firstGreater(l, r, k)}, max tree only: first \texttt{i} in $[l, r)$ with \texttt{a[i] > k}, else $-1$.\\
+  \texttt{kth(k)}, sum tree of 0/1 values: index of the \texttt{k}-th one ($k$ from 1), else $-1$.}
+\printcode{codes/03-segment-tree/seg-master.cpp}
+\CodeInfo{\textbf{LazySegTree:} range add, range assign, range sum.
+  \texttt{update(l, r, v, 0)}: add \texttt{v}.
+  \texttt{update(l, r, v, 1)}: set all to \texttt{v}.
+  \texttt{query(l, r)}: sum.
+  \texttt{push} gives the children the assign first, then the add.\\
+  For min/max: drop \texttt{* (rx - lx)}, use \texttt{min}/\texttt{max} instead of \texttt{+} in \texttt{build},
+  \texttt{update}, \texttt{query}, and return \texttt{INF}/\texttt{-INF} instead of 0 outside the range.}
+\printcode{codes/03-segment-tree/seg-lazy-master.cpp}
+
+\code[
+  note={Range \textbf{assign} and the max sum of a non-empty subarray. 0-indexed, inclusive $[l, r]$, $l \le r$.\\[1pt]
+    \texttt{MaxSubSeg t(n)}: all zeros. To load an array: \texttt{t.update(i, i, x)} for each \texttt{i}.\\
+    \texttt{t.update(l, r, x)}: \texttt{a[l..r] = x}.\\
+    \texttt{t.query(l, r).sub}: the answer. Also \texttt{.sum}, \texttt{.pfs} (best prefix), \texttt{.suf} (best suffix).\\
+    Input 1-indexed: \texttt{t.query(l - 1, r - 1)}. Several trees: \texttt{MaxSubSeg t1(n), t2(m);}},
+  time={$O(\log n)$ each; loading $O(n \log n)$},
+  memory={$O(n)$}
+]{Segment Tree (Max Subarray Sum)}{03-segment-tree/seg-max-subarray.cpp}
+
+\code[
+  note={Sum inside a rectangle of an $n \times m$ matrix, with point updates.\\[1pt]
+    \texttt{Seg2D st(n, m)}: all zeros, 0-indexed. For 1-indexed: \texttt{Seg2D st(n + 1, m + 1)}.\\
+    \texttt{st.upd(x, y, v)}: \texttt{a[x][y] = v}. To load the matrix, call it for every cell.
+    To add instead, keep \texttt{a}: \texttt{st.upd(x, y, a[x][y] += v)}.\\
+    \texttt{st.query(x1, y1, x2, y2)}: sum of the rectangle with corners $(x_1, y_1)$ and $(x_2, y_2)$, given in any order.\\[1pt]
+    Row nodes \texttt{x + n} hold a column tree each: \texttt{t[i][j]} = sum over row range \texttt{i} $\times$ column range \texttt{j}.},
+  time={\begin{tabular}[t]{@{}l@{\hspace{1em}}l@{}} \texttt{upd}, \texttt{query} & $O(\log n \log m)$ \\ loading & $O(nm \log n \log m)$ \\ \end{tabular}},
+  memory={$O(4nm)$}
+]{2D Segment Tree (Rectangle Sum)}{03-segment-tree/seg-2d.cpp}

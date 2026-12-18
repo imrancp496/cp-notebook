@@ -1,3 +1,119 @@
 \section{Geometry}
-\code{Convex Hull}{07-geometry/convex_hull.cpp}
-\code{Point Inside Triangle}{07-geometry/point_in_triangle.cpp}
+\code[
+  note={Needed by every code below.
+    \texttt{pt}: exact integer point, coordinates up to about $10^9$.
+    \texttt{P}: \texttt{long double} point; \texttt{sgn} treats $|v| \le$ \texttt{EPS} as 0.\\[1pt]
+    \texttt{dot(a, b)} $> 0$: angle below $90^\circ$, $= 0$: perpendicular.\\
+    \texttt{cross(a, b)} $> 0$: \texttt{b} is counter-clockwise (CCW) of \texttt{a}, $= 0$: parallel.\\
+    \texttt{orient(a, b, c)} $> 0$: \texttt{a}$\to$\texttt{b}$\to$\texttt{c} turns left,
+    $< 0$: right, $= 0$: collinear. $|$\texttt{orient}$|$ = twice the triangle area.\\
+    \texttt{<} sorts by $x$, then $y$. \texttt{==} uses \texttt{EPS} for \texttt{P}.},
+  time={$O(1)$ each},
+  memory={$O(1)$}
+]{Geometry Common (Point, Dot, Cross)}{07-geometry/geo-common.cpp}
+\code[
+  note={Exact, on \texttt{pt}.\\[1pt]
+    \texttt{dist2}: squared distance.
+    \texttt{sameDir(a, b)}: the vectors point the same way.\\
+    \texttt{onSegment(a, b, p)}: \texttt{p} is on segment $[a, b]$, ends included.\\
+    \texttt{segInter}: segments $[a, b]$ and $[c, d]$ touch (cross, touch at a point, or overlap).\\
+    \texttt{area2(p)}: twice the polygon area (shoelace), vertices in order.
+    Without \texttt{llabs} it is signed: $> 0$ means CCW.\\
+    \texttt{inPolygon(p, q)}: any simple polygon. 0 = outside, 1 = inside, 2 = on the boundary.\\[1pt]
+    Lattice points on a segment: $\gcd(|dx|, |dy|) + 1$.\\
+    Pick: $A = I + B/2 - 1$, so $I = (\texttt{area2} - B + 2) / 2$.
+    $I$ = lattice points inside, $B$ = on the boundary = sum of $\gcd(|dx|, |dy|)$ over the edges.},
+  time={$O(1)$; \texttt{area2}, \texttt{inPolygon} $O(n)$},
+  memory={$O(1)$}
+]{Geometry Basics (Integer)}{07-geometry/geo-int.cpp}
+
+\subsection{Geometry Library (Double)}
+\CodeInfo{\InfoLabel{Note:} On \texttt{P}, for answers that are not integers.
+  A line goes through \texttt{a}, \texttt{b}; a segment is $[a, b]$; a circle has center \texttt{c}, radius \texttt{r}.\\[1pt]
+  \InfoLabel{Time:} $O(1)$ each, unless noted
+  \hspace{1.2em}\InfoLabel{Memory:} $O(1)$, $O(n)$ for polygons}
+\CodeInfo{\textbf{Lines and segments.}
+  \texttt{norm} = length.
+  \texttt{perp} rotates $+90^\circ$.
+  \texttt{rot(a, th)} rotates CCW by \texttt{th} radians around the origin (radians = degrees $\cdot$ \texttt{PI} / 180).
+  \texttt{angle} between two vectors, in $[0, \pi]$.\\
+  \texttt{proj(a, b, p)}: closest point to \texttt{p} on line \texttt{ab}.
+  \texttt{reflect}: mirror of \texttt{p} over line \texttt{ab}.\\
+  \texttt{distLine}, \texttt{distSeg}: distance from \texttt{p} to the line, the segment.\\
+  \texttt{lineInter(a, b, c, d, r)}: 0 = parallel, 2 = same line, 1 = one point, stored in \texttt{r}.\\
+  \texttt{segInter}: the common points. Size 0 = none, 1 = one point, 2 = they overlap (the two ends of the overlap).\\
+  Line $ax + by + c = 0$ through \texttt{p}, \texttt{q}:
+  $a = p_y - q_y$, $b = q_x - p_x$, $c = -a p_x - b p_y$.}
+\printcode{codes/07-geometry/geo-double-lines.cpp}
+\CodeInfo{\textbf{Circles.}
+  \texttt{circleLine}: 0, 1 or 2 points, in the order \texttt{a}$\to$\texttt{b}.
+  \texttt{circleSeg}: only the ones on the segment.\\
+  \texttt{circleCircle}: 0, 1 or 2 points. Two identical circles give \texttt{\{\}}: check that first.\\
+  \texttt{tangents(c, r, p)}: where the tangents from \texttt{p} touch the circle.
+  \texttt{\{\}} if \texttt{p} is inside, \texttt{\{p\}} if on it.\\
+  \texttt{circleInterArea}: area common to two circles.\\
+  \texttt{circumcenter(a, b, c)}: center of the circle through \texttt{a}, \texttt{b}, \texttt{c} (not collinear).\\
+  \texttt{mec(p)}: smallest circle containing all points, as \texttt{\{center, radius\}}. \texttt{p} not empty. Expected $O(n)$.\\
+  Incircle: center $= (a|bc| + b|ca| + c|ab|) / \mathit{perimeter}$, radius = area / $s$, $s$ = half the perimeter.}
+\printcode{codes/07-geometry/geo-double-circles.cpp}
+\CodeInfo{\textbf{Polygons}, $O(n)$.
+  \texttt{polyArea}: signed area, $> 0$ if CCW.
+  \texttt{centroid}: center of mass of the area (area $\ne 0$).\\
+  \texttt{polyCut(p, a, b)}: cut a convex polygon by line \texttt{a}$\to$\texttt{b}, keep the part on the left.}
+\printcode{codes/07-geometry/geo-double-polygons.cpp}
+
+\code[
+  note={\texttt{polarSort(v, o)}: sort by angle around \texttt{o}, CCW from the $+x$ direction.
+    Same direction: closer first. Exact, no \texttt{atan2}.
+    \texttt{half(p)}: angle in $[\pi, 2\pi)$.\\[1pt]
+    \texttt{halfPlaneCount(v, o)}: call after \texttt{polarSort(v, o)}, no point equal to \texttt{o}.
+    \texttt{cnt[i]} = points strictly CCW of \texttt{v[i]} within angle $(0, \pi)$,
+    i.e.\ strictly left of the ray \texttt{o}$\to$\texttt{v[i]}.\\[1pt]
+    Triangles of \texttt{v} strictly containing \texttt{o} (no two points collinear with \texttt{o}):
+    $\binom{n}{3} - \sum \binom{\texttt{cnt[i]}}{2}$.},
+  time={\begin{tabular}[t]{@{}l@{\hspace{1em}}l@{}} \texttt{polarSort} & $O(n \log n)$ \\ \texttt{halfPlaneCount} & $O(n)$ \\ \end{tabular}},
+  memory={$O(n)$}
+]{Polar Sort}{07-geometry/polar-sort.cpp}
+\code[
+  note={\texttt{unionArea(rects)}: area of the union of axis-parallel rectangles,
+    each \texttt{\{x1, y1, x2, y2\}} with $x_1 < x_2$, $y_1 < y_2$.\\[1pt]
+    A vertical line sweeps from left to right. A segment tree over the sorted $y$ values keeps the covered length:
+    \texttt{cnt} = rectangles covering the whole node, \texttt{len} = covered length inside it.
+    Leaf \texttt{j} is $[$\texttt{ys[j]}, \texttt{ys[j+1]}$]$.
+    Between two events, add \texttt{len[1]} $\cdot\ dx$.},
+  time={$O(n \log n)$},
+  memory={$O(n)$}
+]{Line Sweep (Union of Rectangles)}{07-geometry/rect-union.cpp}
+\code[
+  note={\texttt{convexHull(p, kc)}: hull in CCW order, first point not repeated.
+    \texttt{kc = 0}: corners only. \texttt{kc = 1}: also the points on the edges.
+    All points collinear: \texttt{kc = 0} gives the 2 ends, \texttt{kc = 1} all points, sorted.\\
+    \texttt{hullArea2}: twice the area; real area = \texttt{/ 2.0}.\\
+    \texttt{inConvex(h, q)}: \texttt{h} CCW with no collinear points (a \texttt{kc = 0} hull).
+    True if \texttt{q} is inside or on the boundary.\\
+    \texttt{hullDiameter2(h)}: squared distance of the farthest pair (rotating calipers).},
+  time={\begin{tabular}[t]{@{}l@{\hspace{1em}}l@{}} \texttt{convexHull} & $O(n \log n)$ \\ \texttt{inConvex} & $O(\log n)$ \\ others & $O(n)$ \\ \end{tabular}},
+  memory={$O(n)$}
+]{Convex Hull, Point in Convex Polygon, Diameter}{07-geometry/convex-hull.cpp}
+\code[
+  note={\texttt{strictlyInside(a, b, c, d)}: \texttt{a} is strictly inside triangle \texttt{(b, c, d)}, in either order.
+    Inside or on an edge: use \texttt{>= 0} / \texttt{<= 0}.},
+  time={$O(1)$},
+  memory={$O(1)$}
+]{Point Inside Triangle}{07-geometry/point-in-triangle.cpp}
+\code[
+  note={\texttt{rotate(a, clockwise)}: turns an $n \times m$ matrix by $90^\circ$ into an $m \times n$ one.
+    \texttt{true}: clockwise (\texttt{right}), \texttt{false}: counter-clockwise (\texttt{left}).\\
+    Transpose: \texttt{t[j][i] = a[i][j]}.
+    $180^\circ$: \texttt{r[n-1-i][m-1-j] = a[i][j]}.},
+  time={$O(nm)$},
+  memory={$O(nm)$}
+]{Matrix Rotation}{07-geometry/matrix-rotation.cpp}
+\code[
+  note={Put the points in \texttt{p}, then \texttt{sort(all(p))} (by $x$).
+    Answer = \texttt{closestPair(0, n - 1)}, the smallest distance; $n \ge 2$.\\
+    Divide and conquer: the best pair inside each half gives \texttt{d}.
+    Then only points closer than \texttt{d} to the middle are checked, sorted by $y$.},
+  time={$O(n \log^2 n)$},
+  memory={$O(n)$}
+]{Closest Pair of Points}{07-geometry/closest-pair.cpp}

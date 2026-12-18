@@ -1,3 +1,91 @@
 \section{Dynamic Programming}
-\code{LIS (Longest Increasing Subsequence)}{06-dp/lis.cpp}
-\code{Knapsack}{06-dp/knapsack.cpp}
+\code[
+  note={Both return one longest \textbf{strictly} increasing subsequence of \texttt{a} (the values, in order).
+    Its length is \texttt{res.size()}.\\[1pt]
+    \texttt{lis}: \texttt{t[p]} = smallest last value of an increasing subsequence of length $p + 1$,
+    \texttt{idx[p]} = its index in \texttt{a}.\\
+    \texttt{lis2}: \texttt{dp[i]} = length of the longest increasing subsequence that ends at \texttt{a[i]}.\\
+    \texttt{par[i]} = index before \texttt{i} in that subsequence, to rebuild it.\\[1pt]
+    \textbf{Non-decreasing:} \texttt{upper\_bound} in \texttt{lis}, \texttt{a[j] <= a[i]} in \texttt{lis2}.},
+  time={\texttt{lis} $O(n \log n)$, \texttt{lis2} $O(n^2)$},
+  memory={$O(n)$}
+]{LIS (Longest Increasing Subsequence)}{06-dp/lis.cpp}
+
+\subsection{Digit DP}
+\CodeInfo{\InfoLabel{Note:} Count the numbers in $[a, b]$ where digit $d$ appears exactly $k$ times.
+  Build each number one digit at a time, from left to right.\\[1pt]
+  \textbf{Step 1:} State \texttt{(pos, cnt, flg, st)}.
+  \begin{itemize}
+    \item \texttt{pos}: the current digit position.
+    \item \texttt{cnt}: how many times $d$ has appeared so far.
+    \item \texttt{flg = 1}: the prefix is already smaller than the limit, so any digit 0..9 is allowed.
+      \texttt{flg = 0}: still tight, so the digit must be $\le$ \texttt{num[pos]}.
+    \item \texttt{st = 1}: the number has started (a nonzero digit was placed). Leading zeros are not counted.
+  \end{itemize}
+  \textbf{Step 2:} Transition. Try every digit $i$ from 0 to \texttt{lim} (9 if \texttt{flg}, else \texttt{num[pos]}).
+    Go to \texttt{(pos + 1, cnt + (st' and i == d), flg or i < lim, st')}, where \texttt{st' = st or i != 0}.\\[1pt]
+  \textbf{Step 3:} Base case. When \texttt{pos == num.size()}, return 1 if \texttt{cnt == k}, else 0.
+    If the number never started, $x = 0$ is written \texttt{"0"}, so it counts as one zero digit when $d = 0$.
+    Prune: if \texttt{cnt > k}, return 0.\\[1pt]
+  \textbf{Step 4:} Answer = \texttt{solve(b) - solve(a - 1)}, with \texttt{solve(x) = 0} for $x < 0$.
+    \texttt{solve} resets the memo (\texttt{memset -1}) each time. Use \texttt{ll}: counts can pass \texttt{int}.\\[1pt]
+  \textbf{Variants:} to count leading zeros (fixed-length strings like \texttt{"007"}), drop \texttt{st}.
+    For other conditions such as digit sum or divisibility, replace \texttt{cnt} with the value you need.}
+\CodeInfo{\InfoLabel{Time:} $O(\mathit{len} \cdot k \cdot 4 \cdot 10)$ per \texttt{solve}, $\mathit{len}$ = number of digits
+  \hspace{1.2em}\InfoLabel{Memory:} $O(\mathit{len} \cdot k \cdot 4)$}
+\printcode{codes/06-dp/digit-dp.cpp}
+\code[
+  note={\textbf{Idea:} a set of items is one integer \texttt{mask}: bit $i$ is 1 if item $i$ is in the set.
+    The DP has one state per set, $2^n$ of them, so $n \le 20$. Going from \texttt{mask} to
+    \texttt{mask | (1 << v)} always increases it, so a plain loop over masks is a valid order.\\[1pt]
+    \texttt{tsp()}: shortest route from city 0 through every city once and back to 0. \texttt{cost[u][v]} = edge cost.
+    \texttt{dp[mask][i]} = min cost to visit exactly the cities in \texttt{mask}, ending at $i$.\\[1pt]
+    \texttt{assignment()}: $n$ workers, $n$ jobs, one job each, \texttt{A[i][j]} = cost of worker $i$ on job $j$.
+    \texttt{g[mask]} = min cost when the jobs in \texttt{mask} are done by workers $0, 1, \ldots$
+    So the next worker is \texttt{popcount(mask)}.\\[1pt]
+    Set \texttt{n} and fill \texttt{cost} or \texttt{A} first. \texttt{dp} is 80\,MB for $n = 20$. Answers can pass \texttt{int}: then use \texttt{ll}.
+    Submasks of a mask: see Bitmask Loops in section 2.},
+  time={\texttt{tsp} $O(2^n n^2)$, \texttt{assignment} $O(2^n n)$},
+  memory={$O(2^n n)$}
+]{Bitmask DP}{06-dp/bitmask-dp.cpp}
+
+\subsection{SOS DP (Sum over Subsets)}
+\CodeInfo{\InfoLabel{Note:} \textbf{Problem:} you have $n$ numbers $y$, each $< 2^B$. For each query $x$, count the $y$ that are:
+  \begin{itemize}
+    \item a \textbf{submask} of $x$: every 1-bit of $y$ is also 1 in $x$ (\texttt{x | y == x}).
+    \item a \textbf{supermask} of $x$: every 1-bit of $x$ is also 1 in $y$ (\texttt{x \& y == x}).
+    \item \textbf{sharing} a bit with $x$: \texttt{x \& y != 0}.
+  \end{itemize}
+  Ex: numbers $\{3, 1, 4\} = \{011, 001, 100\}$, query $x = 3 = 011$: submasks 011, 001 $\to$ 2;
+  supermasks 011 $\to$ 1; sharing a bit 011, 001 $\to$ 2.\\[1pt]
+  So \texttt{sub[x]} = how many numbers are submasks of $x$, for \textbf{every} $x$ at once.
+  Trying all submasks of all masks is $O(3^B)$; SOS DP does it in $O(B \cdot 2^B)$.\\[1pt]
+  \textbf{Step 1:} Start with \texttt{sub[y]++} and \texttt{sup[y]++} for every number $y$.\\[1pt]
+  \textbf{Step 2:} \texttt{sos()}. After bit $i$ is done, \texttt{sub[m]} = sum over all $s \subseteq m$
+    that differ from $m$ only in bits $0..i$. If bit $i$ is in $m$, add the half without it:
+    \texttt{sub[m \textasciicircum{} (1 << i)]}. \texttt{sup} is the same, adding the half with bit $i$.
+    Bits in the outer loop, so each submask is added exactly once.\\[1pt]
+  \textbf{Step 3:} Answers. \texttt{sub[x]} = submasks, \texttt{sup[x]} = supermasks,
+    $n$ \texttt{- sub[\textasciitilde x \& ((1 << B) - 1)]} = numbers with \texttt{x \& y != 0}
+    (all minus those inside the complement of $x$).\\[1pt]
+  \textbf{Variants:} \texttt{+=} can be \texttt{max}, \texttt{min} or \texttt{|=}. Set $B$ to the number of bits needed.
+    Clear \texttt{sub} and \texttt{sup} between test cases.}
+\CodeInfo{\InfoLabel{Time:} $O(B \cdot 2^B)$, 0.01\,s for $B = 20$\hspace{1.2em}\InfoLabel{Memory:} $O(2^B)$}
+\printcode{codes/06-dp/sos-dp.cpp}
+
+\subsection{Tree DP}
+\CodeInfo{\InfoLabel{Note:} DP on a rooted tree: a node's answer is built from its children's answers,
+  so \texttt{dfs} first solves each child, then combines. 0-indexed, \texttt{adj} = tree edges, \texttt{p} = parent ($-1$ for the root).\\[1pt]
+  \textbf{(1) Subtree DP} (\texttt{dfs}). Problem: pick nodes with max total weight \texttt{w}, no two picked nodes adjacent.\\
+  \texttt{dp[u][0]} = best in the subtree of $u$ with $u$ \textbf{not} picked: each child is free, take its max.\\
+  \texttt{dp[u][1]} = best with $u$ picked: no child can be picked, take \texttt{dp[v][0]}.\\
+  Call \texttt{dfs(root, -1)}, answer = \texttt{max(dp[root][0], dp[root][1])}.\\[1pt]
+  \textbf{(2) Rerooting} (\texttt{dfs1}, \texttt{dfs2}): the answer for \textbf{every} node as the root, in $O(n)$ total.
+    Problem: for each $u$, sum of distances from $u$ to all nodes.\\
+  \texttt{dfs1}: \texttt{sub[u]} = size of the subtree of $u$, \texttt{down[u]} = sum of distances from $u$ into its subtree.\\
+  \texttt{dfs2}: move the root from $u$ to child $v$. The \texttt{sub[v]} nodes in the subtree of $v$ get 1 closer,
+    the other \texttt{n - sub[v]} get 1 farther: \texttt{ans[v] = ans[u] - sub[v] + (n - sub[v])}.\\
+  Call \texttt{dfs1(0, -1); ans[0] = down[0]; dfs2(0, -1);}\\
+  Ex: path 0--1--2: \texttt{ans[0] = 3}, then \texttt{ans[1] = 3 - 2 + 1 = 2}, \texttt{ans[2] = 2 - 1 + 2 = 3}.}
+\CodeInfo{\InfoLabel{Time:} $O(n)$ each\hspace{1.2em}\InfoLabel{Memory:} $O(n)$}
+\printcode{codes/06-dp/tree-dp.cpp}

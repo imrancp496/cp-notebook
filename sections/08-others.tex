@@ -1,3 +1,121 @@
 \section{Others}
-\code{2D Prefix Sum}{08-others/prefix_sum_2d.cpp}
-\code{Ternary \& Binary Search}{08-others/search.cpp}
+\subsection{Built-in Functions}
+\CodeInfo{\InfoLabel{Note:} \texttt{all(v)} = \texttt{v.begin(), v.end()}, from the template.}
+
+\begin{cheats}[19]{Strings}
+  \cheat stoll(s)            => string to \texttt{ll}: \texttt{"123"} $\to$ 123 \\
+  \cheat to_string(x)        => number to string \\
+  \cheat s.substr(i, len)    => \texttt{len} chars from index \texttt{i}; without \texttt{len}: to the end \\
+  \cheat s.find(t)           => first index of \texttt{t}, or \texttt{string::npos} if not found \\
+  \cheat getline(cin, s)     => a whole line, spaces included. After \texttt{cin >> x}, call \texttt{cin.ignore()} first \\
+  \cheat string(n, 'A')      => \texttt{n} copies of \texttt{'A'}: \texttt{"AAA..."} \\
+\end{cheats}
+
+\begin{cheats}[19]{Padding to length \texttt{n} (\texttt{n} $\ge$ \texttt{s.size()})}
+  \cheat s.insert(0, n - s.size(), '0') => leading zeros: \texttt{"42"} $\to$ \texttt{"00042"} \\
+  \cheat s.resize(n, '0')    => trailing zeros: \texttt{"42"} $\to$ \texttt{"42000"} \\
+  \cheat cout << setw(n) << setfill('0') << x => prints \texttt{x} with leading zeros. \texttt{setw} is only for the next output \\
+\end{cheats}
+
+\begin{cheats}[19]{Math}
+  \cheat sqrtl(x)            => square root as \texttt{long double}. For an exact integer root, fix it: \\
+\end{cheats}
+\begin{cheatlines}{}
+  \full ll r = sqrtl(x); \\
+  \full while (r * r > x) r--; \\
+  \full while ((r + 1) * (r + 1) <= x) r++; \\
+\end{cheatlines}
+
+\begin{cheats}[25]{Vectors}
+  \cheat sort(all(v))        => ascending \\
+  \cheat sort(all(v), greater<int>()) => descending \\
+  \cheat v.erase(unique(all(v)), v.end()) => remove duplicates. Sort first \\
+  \cheat next_permutation(all(v)) => next order of \texttt{v}; \texttt{false} after the last one \\
+  \cheat prev_permutation(all(v)) => previous order of \texttt{v}; \texttt{false} after the first one \\
+\end{cheats}
+\CodeInfo{\InfoLabel{Note:} To go through all $n!$ orders, \textbf{sort first}: ascending for \texttt{next\_permutation},
+  descending for \texttt{prev\_permutation}. Then \texttt{do \{ ... \} while (next\_permutation(all(v)));}}
+
+\begin{cheatlines}{Descending order (largest first)}
+  \full set<int, greater<int>> st; \\
+  \full map<int, int, greater<int>> mp; \\
+  \full multiset<int, greater<int>> mst; \\
+  \full priority_queue<int, vector<int>, greater<int>> pq; \\
+\end{cheatlines}
+\CodeInfo{\InfoLabel{Note:} \texttt{priority\_queue} is the other way round: by default it is a max-heap,
+  and \texttt{greater<int>} makes it a \textbf{min}-heap (\texttt{pq.top()} = smallest).}
+\code[
+  note={1-indexed. Fill \texttt{a[1..n][1..m]}, then build \texttt{pfs}.
+    \texttt{pfs[i][j]} = sum of the rectangle from $(1, 1)$ to $(i, j)$.\\
+    \texttt{ask(x1, y1, x2, y2)}: sum of the rectangle with corners $(x_1, y_1)$ and $(x_2, y_2)$, given in any order.},
+  time={build $O(nm)$, \texttt{ask} $O(1)$},
+  memory={$O(nm)$}
+]{2D Prefix Sum}{08-others/prefix-sum-2d.cpp}
+\code[
+  note={1-indexed $n \times n \times n$ cube.
+    \texttt{P[i][j][k]} = sum of the box from $(1, 1, 1)$ to $(i, j, k)$.\\
+    Each query reads \texttt{l1 r1 l2 r2 l3 r3}: the ranges of the 1st, 2nd and 3rd index, inclusive, with $l \le r$.
+    The answer adds and subtracts \texttt{P} at the box's 8 corners (inclusion--exclusion).},
+  time={build $O(n^3)$, query $O(1)$},
+  memory={$O(n^3)$}
+]{3D Prefix Sum}{08-others/prefix-sum-3d.cpp}
+\subsection{Ternary \& Binary Search}
+\CodeInfo{\InfoLabel{Note:} Set \texttt{lo}, \texttt{hi} to the range of the answer. At the end \texttt{lo} = \texttt{hi}, so either is the answer.}
+\CodeInfo{\textbf{Binary search (double).}
+  \texttt{check(mid)} true: the answer is $\le$ \texttt{mid}, so \texttt{hi = mid}; else \texttt{lo = mid}.
+  Swap the two if the condition goes the other way.\\
+  Error = $(\mathit{hi} - \mathit{lo}) / 2^{\mathit{itr}}$: 50 steps shrink the range by $10^{15}$.\\
+  \InfoLabel{Time:} $O(\mathit{itr})$ calls to \texttt{check}}
+\printcode{codes/08-others/binary-search-double.cpp}
+\CodeInfo{\textbf{Ternary search (integer, max).}
+  \texttt{f} goes up, then down on $[0, n - 1]$; \texttt{lo} = index of the max.
+  \texttt{f} must be strictly up, then strictly down: equal neighbors (flat parts) break it.\\
+  For the min: \texttt{f(mid) > f(mid + 1)}.\\
+  \InfoLabel{Time:} $O(\log n)$ calls to \texttt{f}}
+\printcode{codes/08-others/ternary-int.cpp}
+\CodeInfo{\textbf{Ternary search (double, max).}
+  Error = $(\mathit{hi} - \mathit{lo}) \cdot (2/3)^{\mathit{itr}}$: 50 steps leave $\approx 10^{-9}$ of the range,
+  e.g.\ 0.5 for a range of $10^9$. Use 100--200 steps for big ranges.\\
+  For the min: \texttt{f(mid1) > f(mid2)}.\\
+  \InfoLabel{Time:} $O(\mathit{itr})$ calls to \texttt{f}}
+\printcode{codes/08-others/ternary-double.cpp}
+
+\code[
+  note={\texttt{mex(a)}: smallest non-negative integer not in \texttt{a}. It is at most $n$, so only $0..n$ are marked.\\
+    \textbf{Dynamic MEX:} keep a \texttt{set<int>} of the missing values in $[0, n]$; \texttt{mex = *st.begin()}.},
+  time={$O(n)$},
+  memory={$O(n)$}
+]{MEX (Minimum Excluded)}{08-others/mex.cpp}
+
+\subsection{Meet in the Middle}
+\CodeInfo{We are given 40 coins of different values and an integer $k$.
+  The task is to find the maximum sum that can be formed using those coins without exceeding $k$.
+  For about 20 coins, this can be solved using subset sums with bit masking.
+  For 40 coins, we use the Meet-in-the-Middle trick:\\
+  \textbf{Step 1:} Split the coins into two halves\\
+  \textbf{Step 2:} Compute all subset sums for each half\\
+  \textbf{Step 3:} Sort both lists of subset sums\\
+  \textbf{Step 4:} For each sum $a_i$ in the first half, find the largest sum in the second half
+  that does not exceed $k - a_i$ (using \texttt{upper\_bound()} $- 1$). Total $O(2^{n/2} \cdot n)$}
+
+\subsection{Greedy Algorithms}
+\CodeInfo{\textbf{Max intervals that don't overlap.} Read as \texttt{(start, end)}, stored as \texttt{(end, start)} to sort by end.
+  Take every interval that starts at or after the last taken end (touching is allowed).\\
+  \InfoLabel{Time:} $O(n \log n)$}
+\printcode{codes/08-others/greedy-no-overlap.cpp}
+\CodeInfo{\textbf{Max intervals that overlap} at one time: $+1$ at a start, $-1$ at an end, then sweep.
+  At equal times the end comes first, so touching intervals don't overlap.\\
+  \InfoLabel{Time:} $O(n \log n)$}
+\printcode{codes/08-others/greedy-overlap.cpp}
+\CodeInfo{\textbf{Max pairs of different colors} (\texttt{r}, \texttt{g}, \texttt{b} balloons): $\min(\mathit{sum} - \mathit{max}, \mathit{sum} / 2)$.}
+\printcode{codes/08-others/greedy-pairs.cpp}
+\CodeInfo{\textbf{Make all zero:} $n$ integers; one operation decreases at most $m$ of them by 1.
+  Min operations = $\max(\mathit{max}, \lceil \mathit{sum} / m \rceil)$.\\
+  \InfoLabel{Time:} $O(n)$}
+\printcode{codes/08-others/greedy-decrement.cpp}
+
+\code[
+  note={\texttt{res} = largest sum of a non-empty subarray of \texttt{a}; works when all values are negative.},
+  time={$O(n)$},
+  memory={$O(1)$}
+]{Maximum Subarray Sum (Kadane)}{08-others/kadane.cpp}

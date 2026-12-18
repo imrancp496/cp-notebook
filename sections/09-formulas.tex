@@ -1,18 +1,109 @@
 \section{Formulas}
 
+\subsection{Formulas}
+\begin{enumerate}[nosep,leftmargin=1.6em,label=\arabic*.,before=\raggedright]
+  \item \textbf{PI in CPP:} \texttt{2 * acos(0)}, \texttt{2 * asin(1)}, \texttt{M\_PI}
+  \item \textbf{Sum of remainders:} $\sum_{i=1}^{m} (n \bmod i) = nm - \sum_{i=1}^{m} i \left\lfloor \frac{n}{i} \right\rfloor$
+  \item A number is divisible by 4, 8 if its last 2, 3 digits are divisible by 4, 8
+  \item A number is divisible by 11 if the difference between the sum of the digits in odd positions
+    and the sum in even positions is divisible by 11
+  \item Double the last digit, subtract it from the rest, repeat if needed.
+    If the result is divisible by 7, so is the original number
+  \item $\sum_{i=1}^{n} \binom{n}{i} = 2^n - 1$, \ $\sum_{i=0}^{n} \binom{n}{i} = 2^n$
+  \item ${}^nC_r = \binom{n}{r} = \frac{n!}{r!(n-r)!}$, \ ${}^nP_r = \frac{n!}{(n-r)!}$
+  \item $(a^b) \% M = ((a \% M)^b) \% M$
+  \item For $a_1, a_1 + d, a_1 + 2d, \ldots, a_1 + (n-1)d$ ($n$ terms),
+    $a_n = a_1 + (n-1)d$, \ $S_n = \frac{n}{2}[2a_1 + (n-1)d] = \frac{n}{2}(a_1 + a_n)$
+  \item $\sum_{i=1}^{n} i = 1 + 2 + \cdots + n = \frac{n(n+1)}{2}$
+  \item $\sum_{i=1}^{n} i^2 = 1^2 + 2^2 + \cdots + n^2 = \frac{n(n+1)(2n+1)}{6}$
+  \item $\sum_{i=1}^{n} i^3 = 1^3 + 2^3 + \cdots + n^3 = \frac{n^2(n+1)^2}{4}$
+  \item $\sum_{i=0}^{n-1} ar^i = ar^0 + ar^1 + \cdots + ar^{n-1} =
+    \begin{cases} n \cdot a & r = 1 \\ \frac{a(r^n - 1)}{r - 1} & r \ne 1 \end{cases}$
+  \item $\sum_{i=0}^{\infty} ar^i = \frac{a}{1-r}$ when $|r| < 1$
+  \item \textbf{Congruence:} $a \equiv b \pmod M \iff a \% M = b \% M \iff M \mid (a - b)$
+    (in C++ use \texttt{((a \% M) + M) \% M} for negatives)
+  \item \textbf{Fermat's Theorem:} $a^{M-1} \equiv 1 \pmod M$, $M$ is prime, $M \nmid a$.
+    So $a^b \equiv a^{b \bmod (M-1)} \pmod M$
+  \item $x$ steps forward or backward in a circular number range $[l, r]$:
+    $\mathit{newPos} = l + ((\mathit{pos} - l + x) \% N + N) \% N$; \ $N = r - l + 1$
+  \item \textbf{Stars \& Bars:} $x_1 + x_2 + \cdots + x_k = n$ with $x_i \ge 0$ has $\binom{n+k-1}{n}$ solutions
+    and with $x_i > 0$ has $\binom{n-1}{k-1}$ solutions
+  \item Number of subsequences of length $k$ from an array of size $n$ such that $x$ appears at least once
+    in the subsequence, where $x$ appears $c$ times in the array: ${}^nC_k - {}^{n-c}C_k$
+  \item \textbf{Hockey-stick Identity:} $n \ge r$, $\sum_{i=r}^{n} \binom{i}{r} = \binom{n+1}{r+1}$
+  \item $a^k - b^k = (a - b) \cdot (a^{k-1}b^0 + a^{k-2}b^1 + \cdots + a^0b^{k-1})$
+  \item $ab \bmod ac = a(b \bmod c)$
+  \item $|a - b| + |b - c| + |c - a| = 2(\max(a, b, c) - \min(a, b, c))$
+  \item Integers, $b > 0$: $ab \le c \iff a \le \lfloor c/b \rfloor$; \ $ab < c \iff a < \lceil c/b \rceil$;
+    \ $ab \ge c \iff a \ge \lceil c/b \rceil$; \ $ab > c \iff a > \lfloor c/b \rfloor$.
+    \ $\lceil c/b \rceil = \lfloor (c + b - 1)/b \rfloor$ for $c \ge 0$
+  \item For positive integer $n$ \& arbitrary real numbers $m \ne 0$, $x$:
+    $\left\lfloor \frac{\lfloor x/m \rfloor}{n} \right\rfloor = \left\lfloor \frac{x}{mn} \right\rfloor$ and
+    $\left\lceil \frac{\lceil x/m \rceil}{n} \right\rceil = \left\lceil \frac{x}{mn} \right\rceil$
+  \item Convert all points from $(x, y)$ to $(x + y, x - y)$. Then the Manhattan distance of the original points
+    equals the Chebyshev distance $\max(|x'_1 - x'_2|, |y'_1 - y'_2|)$ of the new points,
+    since $|dx| + |dy| = \max(\pm dx \pm dy)$
+  \item Max divisors of a number $n \le 10^6$, $10^9$, $10^{12}$, $10^{15}$, $10^{16}$, $10^{18}$
+    is $240, 1344, 6720, 26880, 41472, 103680$
+  \item Digital root, $dr(n) = 1 + (n - 1) \bmod 9$ if $n > 0$ else $0$
+  \item Digit sum, $d(a + b) = d(a) + d(b) - 9k$, where $k$ is the number of times carry occurs when adding $a$ and $b$.
+    For products only mod 9 holds: $d(a \cdot b) \equiv d(a) \cdot d(b) \pmod 9$
+  \item $\gcd(a, b) = \gcd(a, b - a)$, \ $\gcd(F_n, F_m) = F_{\gcd(n, m)}$, \ $\mathrm{lcm}(a, b) = a / \gcd(a, b) \cdot b$
+  \item \#numbers in $[l, r]$ divisible by $k$: $\lfloor r/k \rfloor - \lfloor (l-1)/k \rfloor$
+\end{enumerate}
+
 \subsection{Short Formulas}
-\begin{formulas}
-  \item $\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$, \quad $\sum_{i=1}^{n} i^2 = \frac{n(n+1)(2n+1)}{6}$
-  \item $\sum_{i=1}^{n} i^3 = \frac{n^2(n+1)^2}{4}$
-  \item $\sum_{i=0}^{n-1} ar^i = \frac{a(r^n-1)}{r-1}$ for $r \ne 1$
-  \item Catalan: $C_n = \frac{1}{n+1}\binom{2n}{n}$
-  \item Stars and bars: $\binom{n+k-1}{k-1}$ ways, $n = x_1+\dots+x_k$, $x_i \ge 0$
-\end{formulas}
+\noindent\begin{tabular}{@{}l@{\hspace{1em}}l@{}}
+  1. $\sin\left(\frac{\pi}{2} \pm \theta\right) = \cos\theta$ &
+  2. $\cos\left(\frac{\pi}{2} \pm \theta\right) = \mp\sin\theta$ \\[2pt]
+  3. $\sin(\pi \pm \theta) = \mp\sin\theta$ &
+  4. $\cos(\pi \pm \theta) = -\cos\theta$ \\[2pt]
+  5. $\tan\left(\frac{\pi}{4} \pm \theta\right) = \frac{1 \pm \tan\theta}{1 \mp \tan\theta}$ &
+  6. $\log_a a = 1$ \\[2pt]
+  7. $a^{\log_a b} = b$ &
+  8. $\log_b a = \frac{\log a}{\log b}$ \\
+\end{tabular}
+
+\subsection{Simple Formulas}
+\begin{enumerate}[nosep,leftmargin=1.6em,label=\arabic*.,before=\raggedright]
+  \item $a^3 \pm b^3 = (a \pm b)(a^2 \mp ab + b^2)$
+  \item $\sin(A \pm B) = \sin A\cos B \pm \cos A\sin B$
+  \item $\cos(A \pm B) = \cos A\cos B \mp \sin A\sin B$
+  \item $\tan(A \pm B) = \frac{\tan A \pm \tan B}{1 \mp \tan A\tan B}$
+  \item $\sin A \pm \sin B = 2\sin\left(\frac{A \pm B}{2}\right)\cos\left(\frac{A \mp B}{2}\right)$
+  \item $\cos A + \cos B = 2\cos\left(\frac{A + B}{2}\right)\cos\left(\frac{A - B}{2}\right)$
+  \item $\cos A - \cos B = 2\sin\left(\frac{A + B}{2}\right)\sin\left(\frac{B - A}{2}\right)$
+  \item $\sin A\sin B = -\frac{1}{2}[\cos(A + B) - \cos(A - B)]$
+  \item $\cos A\cos B = \frac{1}{2}[\cos(A + B) + \cos(A - B)]$
+  \item $\sin A\cos B = \frac{1}{2}[\sin(A + B) + \sin(A - B)]$
+  \item $\sin 2\theta = 2\sin\theta\cos\theta = \frac{2\tan\theta}{1 + \tan^2\theta}$
+  \item $\cos 2\theta = \cos^2\theta - \sin^2\theta = 2\cos^2\theta - 1 = 1 - 2\sin^2\theta = \frac{1 - \tan^2\theta}{1 + \tan^2\theta}$
+  \item $\tan 2\theta = \frac{2\tan\theta}{1 - \tan^2\theta}$
+  \item $\sin 3\theta = 3\sin\theta - 4\sin^3\theta$
+  \item $\cos 3\theta = 4\cos^3\theta - 3\cos\theta$
+  \item $\tan 3\theta = \frac{3\tan\theta - \tan^3\theta}{1 - 3\tan^2\theta}$
+  \item $1 + \cos 2\theta = 2\cos^2\theta$
+  \item $1 - \cos 2\theta = 2\sin^2\theta$
+  \item $1 \pm \sin 2\theta = (\cos\theta \pm \sin\theta)^2$
+  \item $\sin^{-1} x = \cos^{-1}\sqrt{1 - x^2}$
+  \item $2\sin^{-1} x = \sin^{-1}(2x\sqrt{1 - x^2})$
+  \item $2\cos^{-1} x = \cos^{-1}(2x^2 - 1)$
+  \item $2\tan^{-1} x = \tan^{-1}\left(\frac{2x}{1 - x^2}\right) = \sin^{-1}\left(\frac{2x}{1 + x^2}\right) = \cos^{-1}\left(\frac{1 - x^2}{1 + x^2}\right)$
+  \item $3\sin^{-1} x = \sin^{-1}(3x - 4x^3)$
+  \item $3\cos^{-1} x = \cos^{-1}(4x^3 - 3x)$
+  \item $3\tan^{-1} x = \tan^{-1}\left(\frac{3x - x^3}{1 - 3x^2}\right)$
+  \item $\sin^{-1} x \pm \sin^{-1} y = \sin^{-1}\left[x\sqrt{1 - y^2} \pm y\sqrt{1 - x^2}\right]$
+  \item $\cos^{-1} x \pm \cos^{-1} y = \cos^{-1}\left[xy \mp \sqrt{1 - x^2}\sqrt{1 - y^2}\right]$
+  \item $\tan^{-1} x \pm \tan^{-1} y = \tan^{-1}\left(\frac{x \pm y}{1 \mp xy}\right)$
+  \item $\tan^{-1} x + \tan^{-1} y + \tan^{-1} z = \tan^{-1}\left(\frac{x + y + z - xyz}{1 - xy - yz - zx}\right)$
+\end{enumerate}
+\noindent{\small Items 20--30 hold only on principal ranges, e.g.\
+  20: $0 \le x \le 1$, 21: $|x| \le \frac{1}{\sqrt2}$, 22: $0 \le x \le 1$, 23: $0 \le x < 1$,
+  24: $|x| \le \frac12$, 25: $\frac12 \le x \le 1$, 26: $|x| < \frac{1}{\sqrt3}$, 29: $xy < 1$.}
 
 \subsection{Geometry Formulas}
-\begin{formulas}
-  \item Heron: $A = \sqrt{s(s-a)(s-b)(s-c)}$, \ $s = \frac{a+b+c}{2}$
-  \item Circumradius $R = \frac{abc}{4A}$, inradius $r = \frac{A}{s}$
-  \item Pick: $A = I + \frac{B}{2} - 1$ ($I$ interior, $B$ boundary lattice points)
-  \item Law of cosines: $c^2 = a^2 + b^2 - 2ab\cos C$
-\end{formulas}
+\begin{enumerate}[nosep,leftmargin=1.6em,label=\arabic*.,before=\raggedright]
+  \item \textbf{Equilateral Triangle Area:} $A = \frac{\sqrt{3}}{4}a^2$ (all sides $a$)
+  \item \textbf{Isosceles Triangle Area:} $A = \frac{b}{4}\sqrt{4a^2 - b^2}$ (legs $a$, base $b$)
+  \item Dist $(x_0, y_0)$ to line $ax + by + c = 0$: $\frac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}$
+\end{enumerate}

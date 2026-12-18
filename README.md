@@ -1,7 +1,7 @@
 # cp-notebook
 
 ICPC-style team notebook of **EWU_AIRStrike** (East West University).
-A4 landscape, three columns (four on the geometry page), at most 25 pages. The built file is [EWU_AIRStrike.pdf](EWU_AIRStrike.pdf).
+A4 landscape, three columns (four on the geometry page), at most 25 pages, not counting the cover. The built file is [EWU_AIRStrike.pdf](EWU_AIRStrike.pdf).
 
 ## Build
 
